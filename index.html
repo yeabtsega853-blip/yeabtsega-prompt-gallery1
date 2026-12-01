@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07060B">
+  <title>Yeabtsega Prompt Gallery · Free AI Photo Prompts</title>
+  <meta name="description"
+    content="A free visual library of AI photo prompts. Pick a style, copy the prompt, and transform your own photo with Gemini or ChatGPT.">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238B5CF6'/%3E%3Ctext x='32' y='46' font-family='Arial' font-size='38' font-weight='700' text-anchor='middle' fill='white'%3EY%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Instrument+Serif:ital@1&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07060B;
+      --s1: #0F0D16;
+      --s2: #171322;
+      --line: rgba(255, 255, 255, .09);
+      --ink: #F4F2FA;
+      --mute: #A29DB8;
+      --v: #8B5CF6;
+      --v2: #A78BFA;
+      --grad: linear-gradient(135deg, #A66BFF, #6D3BEF);
+      --r: 22px
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      -webkit-text-size-adjust: 100%
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(60% 40% at 80% 0, rgba(124, 58, 237, .22), transparent 70%), var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.6 Outfit, 'Noto Sans Ethiopic', system-ui, sans-serif;
+      overflow-x: clip;
+      padding-bottom: env(safe-area-inset-bottom)
+    }
+
+    body.am {
+      font-family: 'Noto Sans Ethiopic', Outfit, sans-serif;
+      line-height: 1.7
+    }
+
+    img {
+      max-width: 100%;
+      display: block
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--v2);
+      outline-offset: 3px
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.08;
+      margin: 0
+    }
+
+    .grad {
+      background: linear-gradient(120deg, #C4A4FF, #8B5CF6 60%, #B67CFF);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: 0;
+      padding-right: .1em
+    }
+
+    body.am .grad {
+      font-family: inherit;
+      font-style: normal;
+      font-weight: 700
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      font-weight: 500;
+      transition: .2s
+    }
+
+    .btn.p {
+      background: var(--grad);
+      border-color: transparent;
+      box-shadow: 0 10px 30px -8px rgba(139, 92, 246, .7)
+    }
+
+    .btn.p:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px -8px rgba(139, 92, 246, .9)
+    }
+
+    .btn.g:hover {
+      border-color: var(--v2)
+    }
+
+    /* header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 6, 11, .72);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      height: 68px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600
+    }
+
+    .brand b {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--grad);
+      font-size: 19px
+    }
+
+    .brand span small {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--mute);
+      line-height: 1
+    }
+
+    .links {
+      display: flex;
+      gap: 28px;
+      margin: 0 auto;
+      font-size: 15px;
+      color: var(--mute)
+    }
+
+    .links a:hover,
+    .links a.on {
+      color: var(--ink)
+    }
+
+    .tools {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-left: auto
+    }
+
+    .ic {
+      min-width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .03);
+      display: grid;
+      place-items: center;
+      padding: 0 10px;
+      font-size: 13px;
+      position: relative
+    }
+
+    .ic.on {
+      border-color: var(--v2);
+      color: var(--v2)
+    }
+
+    .ic i {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--v);
+      color: #fff;
+      font: 600 10px/16px sans-serif;
+      min-width: 16px;
+      border-radius: 9px;
+      text-align: center;
+      font-style: normal
+    }
+
+    #burger {
+      display: none
+    }
+
+    .nav .btn {
+      min-height: 44px;
+      padding: 0 20px;
+      font-size: 14px
+    }
+
+    /* hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 56px 0 40px
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(167, 139, 250, .4);
+      background: rgba(139, 92, 246, .12);
+      color: #D9C9FF;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .08em
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+      margin: 22px 0 18px
+    }
+
+    .hero p.lead {
+      color: #C9C4DC;
+      font-size: 18px;
+      max-width: 30em;
+      margin: 0 0 30px
+    }
+
+    .cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .trust {
+      display: flex;
+      gap: 10px 26px;
+      flex-wrap: wrap;
+      margin: 36px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 14px;
+      color: var(--mute)
+    }
+
+    .trust li:before {
+      content: "✓";
+      color: var(--v2);
+      margin-right: 8px;
+      font-weight: 700
+    }
+
+    .art {
+      position: relative;
+      aspect-ratio: 1/1.02;
+      max-width: 560px;
+      width: 100%;
+      margin-left: auto
+    }
+
+    .ring {
+      position: absolute;
+      inset: 6% 4% 8%;
+      border-radius: 50%;
+      border: 1.5px solid rgba(167, 139, 250, .5);
+      background: radial-gradient(circle at 50% 38%, rgba(139, 92, 246, .5), rgba(139, 92, 246, .08) 62%, transparent 72%);
+      box-shadow: 0 0 90px rgba(139, 92, 246, .35), inset 0 0 70px rgba(139, 92, 246, .18)
+    }
+
+    .art:after {
+      content: "";
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 3%;
+      height: 9%;
+      background: radial-gradient(closest-side, rgba(139, 92, 246, .55), transparent);
+      filter: blur(10px)
+    }
+
+    .portrait {
+      position: absolute;
+      inset: 0 6% 3%;
+      z-index: 2;
+      -webkit-mask-image: linear-gradient(#000 82%, transparent);
+      mask-image: linear-gradient(#000 82%, transparent)
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center
+    }
+
+    .portrait.missing img {
+      display: none
+    }
+
+    .ph {
+      display: none;
+      position: absolute;
+      inset: 14% 14% 8%;
+      border: 1.5px dashed rgba(167, 139, 250, .55);
+      border-radius: 30px;
+      background: rgba(15, 13, 22, .7);
+      place-items: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--mute);
+      font-size: 14px
+    }
+
+    .portrait.missing .ph {
+      display: grid
+    }
+
+    .ph code {
+      display: block;
+      margin-top: 8px;
+      color: #D9C9FF;
+      font-size: 12px;
+      word-break: break-all
+    }
+
+    .glass {
+      position: absolute;
+      z-index: 3;
+      left: 0;
+      bottom: 16%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: rgba(23, 19, 34, .62);
+      border: 1px solid rgba(255, 255, 255, .14);
+      backdrop-filter: blur(14px);
+      font-size: 14px;
+      line-height: 1.35
+    }
+
+    .glass b {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px
+    }
+
+    .glass b:after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 8px #34D399
+    }
+
+    .glass span {
+      color: var(--mute);
+      font-size: 13px
+    }
+
+    /* sections */
+    section {
+      padding: 56px 0
+    }
+
+    .sh {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 30px
+    }
+
+    .eyebrow {
+      color: var(--v2);
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 8px
+    }
+
+    .sh h2 {
+      font-size: clamp(2rem, 4.2vw, 3rem)
+    }
+
+    .sh p {
+      color: var(--mute);
+      max-width: 30em;
+      margin: 0
+    }
+
+    .cats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px
+    }
+
+    .cat {
+      position: relative;
+      aspect-ratio: 4/5;
+      border-radius: var(--r);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--s1);
+      text-align: left;
+      padding: 0;
+      transition: .25s
+    }
+
+    .cat:hover {
+      border-color: var(--v2);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -20px rgba(139, 92, 246, .7)
+    }
+
+    .cat img,
+    .card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s
+    }
+
+    .cat:hover img,
+    .card:hover img {
+      transform: scale(1.05)
+    }
+
+    .cat:after,
+    .card .shade {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 45%, rgba(7, 6, 11, .92))
+    }
+
+    .cat span {
+      position: absolute;
+      z-index: 2;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      font-weight: 600;
+      line-height: 1.25
+    }
+
+    .cat small {
+      display: block;
+      color: var(--v2);
+      font-weight: 400;
+      font-size: 13px;
+      margin-top: 2px
+    }
+
+    .fb {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      gap: 6px;
+      text-align: center;
+      padding: 14px;
+      background: repeating-linear-gradient(135deg, var(--s1) 0 12px, var(--s2) 12px 24px);
+      color: var(--mute);
+      font-size: 12px
+    }
+
+    .fb svg {
+      margin: 0 auto;
+      opacity: .6
+    }
+
+    .fb code {
+      color: #CDBBFF;
+      font-size: 11px;
+      word-break: break-all
+    }
+
+    /* gallery */
+    .ctl {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 24px
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 52px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--s1)
+    }
+
+    .search:focus-within {
+      border-color: var(--v2)
+    }
+
+    .search input {
+      flex: 1;
+      min-width: 0;
+      background: none;
+      border: 0;
+      color: var(--ink);
+      font: inherit;
+      outline: 0
+    }
+
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none
+    }
+
+    .pills::-webkit-scrollbar {
+      display: none
+    }
+
+    .pill {
+      flex: none;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      font-size: 14px;
+      color: var(--mute)
+    }
+
+    .pill.on {
+      background: var(--grad);
+      border-color: transparent;
+      color: #fff
+    }
+
+    .row2 {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+
+    .seg {
+      display: flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px
+    }
+
+    .seg button {
+      border: 0;
+      background: none;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--mute)
+    }
+
+    .seg button.on {
+      background: var(--s2);
+      color: var(--ink)
+    }
+
+    select {
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--s1);
+      color: var(--ink);
+      padding: 0 14px;
+      font: inherit;
+      font-size: 14px
+    }
+
+    .row2 .n {
+      margin-left: auto;
+      color: var(--mute);
+      font-size: 14px
+    }
+
+    .grid {
+      columns: 4;
+      column-gap: 16px
+    }
+
+    .card {
+      position: relative;
+      break-inside: avoid;
+      margin: 0 0 16px;
+      border-radius: var(--r);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--s1);
+      transition: .25s
+    }
+
+    .card:hover {
+      border-color: rgba(167, 139, 250, .6);
+      box-shadow: 0 22px 44px -22px rgba(139, 92, 246, .8)
+    }
+
+    .card .open {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      text-align: left
+    }
+
+    .card .in {
+      display: block;
+      position: relative;
+      overflow: hidden
+    }
+
+    .card .meta {
+      position: absolute;
+      z-index: 2;
+      left: 14px;
+      right: 14px;
+      bottom: 12px
+    }
+
+    .card h3 {
+      font-size: 16px;
+      line-height: 1.25
+    }
+
+    .card small {
+      color: #CDBBFF;
+      font-size: 12.5px
+    }
+
+    .card .acts {
+      position: absolute;
+      z-index: 3;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 6px
+    }
+
+    .mini {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .2);
+      background: rgba(7, 6, 11, .6);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      font-size: 15px
+    }
+
+    .mini.on {
+      color: #F472B6
+    }
+
+    .mini.cp {
+      width: auto;
+      padding: 0 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500
+    }
+
+    .mini:hover {
+      background: var(--v)
+    }
+
+    .more {
+      text-align: center;
+      margin-top: 12px
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--mute);
+      padding: 60px 0
+    }
+
+    /* how / about / cta */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px
+    }
+
+    .step {
+      padding: 28px;
+      border-radius: var(--r);
+      border: 1px solid var(--line);
+      background: linear-gradient(160deg, rgba(139, 92, 246, .14), rgba(15, 13, 22, .6))
+    }
+
+    .step b {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--grad);
+      margin-bottom: 18px;
+      font-size: 18px
+    }
+
+    .step h3 {
+      font-size: 20px;
+      margin-bottom: 8px
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--mute);
+      font-size: 15px
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 40px;
+      align-items: center;
+      padding: 36px;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      background: linear-gradient(160deg, rgba(139, 92, 246, .12), rgba(15, 13, 22, .8))
+    }
+
+    .about .portrait {
+      position: relative;
+      inset: auto;
+      aspect-ratio: 4/5;
+      border-radius: 24px;
+      overflow: hidden;
+      -webkit-mask: none;
+      mask: none;
+      background: var(--s2)
+    }
+
+    .about p {
+      color: #C9C4DC;
+      max-width: 34em
+    }
+
+    .soc {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px
+    }
+
+    .band {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 34px;
+      border-radius: 28px;
+      border: 1px solid rgba(167, 139, 250, .4);
+      background: linear-gradient(120deg, rgba(139, 92, 246, .35), rgba(23, 19, 34, .7))
+    }
+
+    .band h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem)
+    }
+
+    .band p {
+      margin: 6px 0 0;
+      color: #D6CCEE
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 40px 0 48px;
+      color: var(--mute);
+      font-size: 14px;
+      margin-top: 40px
+    }
+
+    .fg {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap
+    }
+
+    .fg p {
+      max-width: 34em;
+      margin: 10px 0 0
+    }
+
+    .fg nav {
+      display: flex;
+      gap: 22px
+    }
+
+    .fine {
+      font-size: 12.5px;
+      margin-top: 26px;
+      line-height: 1.7
+    }
+
+    /* modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      background: rgba(4, 3, 8, .8);
+      backdrop-filter: blur(8px);
+      padding: 20px;
+      overflow-y: auto
+    }
+
+    .modal.open {
+      display: block
+    }
+
+    .mp {
+      position: relative;
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      border-radius: 28px;
+      border: 1px solid rgba(167, 139, 250, .35);
+      background: var(--s1);
+      overflow: hidden;
+      box-shadow: 0 40px 120px -20px rgba(139, 92, 246, .45)
+    }
+
+    .mi {
+      position: relative;
+      min-height: 420px;
+      background: var(--s2)
+    }
+
+    .mi .fb,
+    .mi img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .mt {
+      padding: 34px 32px
+    }
+
+    .mt .cat-l {
+      color: var(--v2);
+      font-size: 14px;
+      font-weight: 500
+    }
+
+    .mt h2 {
+      font-size: 30px;
+      margin: 6px 0 8px
+    }
+
+    .mt .uc {
+      color: var(--mute);
+      margin: 0 0 14px;
+      font-size: 15px
+    }
+
+    .x {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(7, 6, 11, .75);
+      font-size: 18px
+    }
+
+    .pbox {
+      margin: 12px 0;
+      padding: 16px;
+      border-radius: 16px;
+      background: #0A0810;
+      border: 1px solid var(--line);
+      color: #DAD5EA;
+      font-size: 14.5px;
+      line-height: 1.65;
+      max-height: 200px;
+      overflow: auto;
+      white-space: pre-wrap
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0
+    }
+
+    .chip {
+      min-height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px dashed rgba(167, 139, 250, .5);
+      background: none;
+      font-size: 13px;
+      color: #CDBBFF
+    }
+
+    .chip.on {
+      background: rgba(139, 92, 246, .3);
+      border-style: solid
+    }
+
+    .how {
+      margin: 16px 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 14.5px;
+      color: #C9C4DC;
+      counter-reset: s
+    }
+
+    .how li {
+      counter-increment: s;
+      display: flex;
+      gap: 12px
+    }
+
+    .how li:before {
+      content: counter(s);
+      flex: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(139, 92, 246, .3);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .how a {
+      color: #CDBBFF;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-right: 12px
+    }
+
+    .note {
+      font-size: 13.5px;
+      color: var(--mute);
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(139, 92, 246, .1)
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+      font-size: 12.5px;
+      color: var(--mute)
+    }
+
+    .tags span {
+      padding: 3px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px
+    }
+
+    .act {
+      display: flex;
+      gap: 10px;
+      position: sticky;
+      bottom: 0;
+      padding-top: 10px;
+      background: linear-gradient(transparent, var(--s1) 30%)
+    }
+
+    .act .btn.p {
+      flex: 1
+    }
+
+    .act .ic {
+      width: 48px;
+      height: 48px
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 30px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 80;
+      background: var(--v);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: .25s
+    }
+
+    #toast.on {
+      transform: translate(-50%, 0);
+      opacity: 1
+    }
+
+    body.lock {
+      overflow: hidden
+    }
+
+    @media(max-width:960px) {
+      .grid {
+        columns: 3
+      }
+
+      .cats {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 32px
+      }
+
+      .art {
+        margin: 0 auto;
+        max-width: 440px
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+        padding: 22px
+      }
+
+      .about .portrait {
+        max-width: 300px
+      }
+
+      .steps {
+        grid-template-columns: 1fr
+      }
+
+      .mp {
+        grid-template-columns: 1fr
+      }
+
+      .mi {
+        min-height: 0;
+        aspect-ratio: 4/5;
+        max-height: 62vh
+      }
+
+      .mt {
+        padding: 24px 20px
+      }
+    }
+
+    @media(max-width:780px) {
+      #burger {
+        display: grid
+      }
+
+      .links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        margin: 0;
+        background: rgba(7, 6, 11, .97);
+        border-bottom: 1px solid var(--line);
+        padding: 8px 20px
+      }
+
+      .links.open {
+        display: flex
+      }
+
+      .links a {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line)
+      }
+
+      .nav>.btn {
+        display: none
+      }
+
+      .brand span small {
+        display: none
+      }
+
+      .nav {
+        gap: 10px
+      }
+    }
+
+    @media(max-width:620px) {
+      .grid {
+        columns: 2;
+        column-gap: 10px
+      }
+
+      .card {
+        margin-bottom: 10px;
+        border-radius: 16px
+      }
+
+      .card h3 {
+        font-size: 13.5px
+      }
+
+      .card small {
+        font-size: 11.5px
+      }
+
+      .card .meta {
+        left: 10px;
+        right: 10px;
+        bottom: 9px
+      }
+
+      .mini.cp {
+        display: none
+      }
+
+      .wrap {
+        padding: 0 16px
+      }
+
+      .cats {
+        gap: 10px
+      }
+
+      .cat {
+        border-radius: 16px
+      }
+
+      .cat span {
+        font-size: 14px;
+        left: 12px;
+        bottom: 11px
+      }
+
+      .glass {
+        bottom: 10%;
+        padding: 10px 14px
+      }
+
+      section {
+        padding: 40px 0
+      }
+
+      .cta .btn {
+        flex: 1
+      }
+
+      .modal {
+        padding: 0
+      }
+
+      .mp {
+        border-radius: 0;
+        min-height: 100%;
+        border: 0
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important;
+        scroll-behavior: auto !important
+      }
+    }
+
+    .modal {
+      backdrop-filter: none;
+      background: rgba(4, 3, 8, .92)
+    }
+
+    .quick {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: q
+    }
+
+    .quick li {
+      counter-increment: q;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: linear-gradient(160deg, rgba(139, 92, 246, .14), rgba(15, 13, 22, .6));
+      font-size: 15px;
+      line-height: 1.35;
+      font-weight: 500
+    }
+
+    .quick li:before {
+      content: counter(q);
+      flex: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--grad);
+      display: grid;
+      place-items: center;
+      font-weight: 700
+    }
+
+    details.adv {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--s1)
+    }
+
+    .adv summary {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      cursor: pointer;
+      color: var(--mute);
+      font-size: 14px;
+      list-style: none
+    }
+
+    .adv summary::-webkit-details-marker {
+      display: none
+    }
+
+    .adv[open] summary {
+      color: var(--ink)
+    }
+
+    .adv .row2 {
+      padding: 4px 14px 14px
+    }
+
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 0 12px
+    }
+
+    .badges span {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, .18);
+      font-size: 13px;
+      color: #DCCBFF
+    }
+
+    .search input {
+      font-size: 16px
+    }
+
+    @media(max-width:960px) {
+      .hero {
+        padding: 22px 0 18px;
+        gap: 6px
+      }
+
+      .art {
+        max-width: 290px
+      }
+
+      .hero h1 {
+        font-size: clamp(2.1rem, 9vw, 2.8rem);
+        margin: 14px 0 12px
+      }
+
+      .hero p.lead {
+        font-size: 16px;
+        margin-bottom: 20px
+      }
+
+      .trust {
+        display: none
+      }
+
+      .quick {
+        grid-template-columns: 1fr
+      }
+
+      .mi {
+        height: 34vh;
+        min-height: 0;
+        aspect-ratio: auto;
+        max-height: none
+      }
+
+      .act {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 6;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+        background: rgba(15, 13, 22, .97);
+        border-top: 1px solid var(--line)
+      }
+
+      .mt {
+        padding-bottom: 100px
+      }
+
+      #toast {
+        bottom: calc(92px + env(safe-area-inset-bottom))
+      }
+    }
+
+    @media(max-width:620px) {
+      .card h3 {
+        font-size: 14.5px
+      }
+
+      .card small {
+        font-size: 12.5px
+      }
+
+      .pill {
+        min-height: 44px;
+        font-size: 15px
+      }
+
+      .btn {
+        min-height: 50px
+      }
+    }
+
+    @media(max-width:359px) {
+      .grid {
+        columns: 1
+      }
+    }
+
+    .nv {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .25);
+      background: rgba(7, 6, 11, .6);
+      font-size: 24px;
+      line-height: 1
+    }
+
+    .nv.l {
+      left: 12px
+    }
+
+    .nv.r {
+      right: 12px
+    }
+
+    .nv:hover {
+      background: var(--v)
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top"><b>Y</b><span>Yeabtsega<small>Prompt Gallery</small></span></a>
+      <nav class="links" id="links"><a href="#gallery" data-i="nExplore">Explore</a><a href="#categories"
+          data-i="nCat">Categories</a><a href="#how" data-i="nHow">How It Works</a><a href="#about"
+          data-i="nAbout">About</a></nav>
+      <div class="tools">
+        <div class="seg" id="lang"><button data-l="en" class="on">EN</button><button data-l="am">አማ</button></div>
+        <button class="ic" id="favBtn" aria-label="Favorites">♥<i id="favN" hidden>0</i></button>
+        <button class="ic" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+      <a class="btn p" href="#gallery" data-i="nBtn">Explore Prompts</a>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <div class="hero">
+      <div>
+        <span class="badge" data-i="badge">FREE AI PHOTO PROMPT LIBRARY</span>
+        <h1><span data-i="h1a">Turn Your Photos Into</span> <span class="grad" data-i="h1b">Something
+            Extraordinary.</span></h1>
+        <p class="lead" data-i="lead">Discover beautiful photo styles, copy a prompt, and transform your own pictures
+          with AI.</p>
+        <div class="cta"><a class="btn p" href="#gallery" data-i="c1">Explore Gallery</a><a class="btn g" href="#how"
+            data-i="c2">How It Works</a></div>
+        <ul class="trust">
+          <li data-i="t1">Free to explore</li>
+          <li data-i="t2">No account required</li>
+          <li data-i="t3">Easy to use</li>
+        </ul>
+      </div>
+      <!-- HERO PORTRAIT: replace images/hero/yeabtsega-hero.png with your own photo (transparent PNG works best) -->
+      <div class="art">
+        <div class="ring"></div>
+        <div class="portrait" id="heroPortrait"><img src="images/hero/yeabtsega-hero.png" alt="Yeabtsega"
+            onerror="this.parentNode.classList.add('missing')">
+          <div class="ph">
+            <div>Add your portrait<code>images/hero/yeabtsega-hero.png</code></div>
+          </div>
+        </div>
+        <div class="glass"><b data-i="by">Created by Yeabtsega</b><span data-i="byS">AI photo prompts, free for
+            everyone</span></div>
+      </div>
+    </div>
+
+
+    <section style="padding:4px 0 8px">
+      <ul class="quick" id="how">
+        <li data-i="q1">Choose a style you love</li>
+        <li data-i="q2">Copy its prompt</li>
+        <li data-i="q3">Upload your photo to Gemini or another AI tool and paste the prompt</li>
+      </ul>
+    </section>
+
+    <section id="gallery">
+      <div class="sh">
+        <div>
+          <div class="eyebrow" data-i="eb2">Featured prompts</div>
+          <h2 data-i="h2a">Find Your Next Look.</h2>
+        </div>
+        <p data-i="gp2">Tap any image to open its prompt, then copy it.</p>
+      </div>
+      <div class="ctl">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" autocomplete="off"
+            aria-label="Search prompts" placeholder="Search 'headshot', 'sunset', 'vintage'…" data-ph="ph"></label>
+        <div class="pills" id="pills"></div>
+        <div class="row2">
+          <div class="seg" id="subj" aria-label="For"></div>
+          <div class="seg" id="sty" aria-label="Style"></div><button class="pill" id="clr" hidden data-i="clear">Clear
+            filters</button><span class="n" id="count" aria-live="polite"></span>
+        </div>
+        <details class="adv">
+          <summary data-i="adv">More options</summary>
+          <div class="row2"><select id="goal" aria-label="Best for"></select><select id="sort"
+              aria-label="Sort"></select></div>
+        </details>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden></div>
+      <div class="more"><button class="btn g" id="more" hidden></button></div>
+    </section>
+
+
+    <section id="categories">
+      <div class="sh">
+        <div>
+          <div class="eyebrow" data-i="eb1">Browse by style</div>
+          <h2 data-i="h2b">All Categories</h2>
+        </div>
+        <p data-i="gp">Explore different styles and discover prompts you can use on your own photos.</p>
+      </div>
+      <div class="cats" id="cats"></div>
+    </section>
+
+    <section id="about">
+      <div class="about">
+        <!-- Reuses the hero portrait. To use a different photo here, change the src below. -->
+        <div class="portrait" id="aboutPortrait"><img src="images/hero/yeabtsega-hero.png" alt="Yeabtsega"
+            loading="lazy" onerror="this.parentNode.classList.add('missing')">
+          <div class="ph">
+            <div>Add your portrait<code>images/hero/yeabtsega-hero.png</code></div>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow" data-i="eb4">About</div>
+          <h2 style="font-size:clamp(2rem,4vw,2.8rem);margin-bottom:14px" data-i="h2d">Built by Yeabtsega.</h2>
+          <p data-i="ab">This is a free project created to make AI-powered photo creativity easier and more accessible
+            for everyone, from Ethiopia and beyond.</p>
+          <div class="soc" id="soc"></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="band">
+        <div>
+          <h2 data-i="bandH">Ready to try your first prompt?</h2>
+          <p data-i="bandP">Pick a style, copy it, and see your photo transformed.</p>
+        </div><a class="btn p" href="#gallery" data-i="c1">Explore Gallery</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="fg">
+        <div><a class="brand" href="#top"><b>Y</b><span>Yeabtsega Prompt Gallery</span></a>
+          <p data-i="fdesc">A free visual library of AI photo prompts. Pick a style, copy the prompt, and transform your
+            own photo.</p>
+        </div>
+        <nav><a href="#gallery" data-i="nExplore">Explore</a><a href="#about" data-i="nAbout">About</a></nav>
+      </div>
+      <p class="fine"><span data-i="disc">AI results vary by tool and photo. Please don't use AI-edited photos for
+          passports, IDs, visas or any official document.</span><br>© <span id="yr"></span> Yeabtsega Prompt Gallery</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="mp">
+      <button class="x" id="mx" aria-label="Close">✕</button>
+      <div class="mi" id="mImg"></div>
+      <div class="mt">
+        <div class="cat-l" id="mCat"></div>
+        <h2 id="mTitle"></h2>
+        <div class="badges" id="mBadge"></div>
+        <p class="uc" id="mUse"></p>
+        <div class="seg" id="mLen" hidden><button data-len="short" class="on"></button><button data-len="full"></button>
+        </div>
+        <div class="pbox" id="mText" tabindex="0"></div>
+        <div class="chips" id="mVar"></div>
+        <ol class="how">
+          <li id="m1"></li>
+          <li id="m2"></li>
+          <li id="m3"></li>
+        </ol>
+        <p class="note" id="mFix" hidden></p>
+        <div class="tags" id="mTags"></div>
+        <p class="note" id="mIn" hidden></p>
+        <div class="act"><button class="btn p" id="mCopy"></button><button class="ic" id="mFav"
+            aria-label="Favorite">♥</button><button class="ic" id="mShare" aria-label="Share link">🔗</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      /* ===== CONFIG: add your links (leave "" to hide) ===== */
+      const CONFIG = { telegram: "", tiktok: "", instagram: "" };
+      const KEEP = "Use the uploaded photo as the identity reference and create a brand-new photograph of this same {{subject}}. The face must stay unmistakably theirs: same face shape, eyes, nose, lips, jawline and age, natural skin tone (never lightened or darkened), visible pores, and natural hair texture (keep curls and coils, do not straighten). Keep their real expression character; do not slim, reshape or beautify the face, and never use a plastic or airbrushed look. ";
+      const KEEPG = "Use the uploaded photo as the identity reference and create a brand-new photograph of everyone in it. Every face must stay unmistakably theirs: same face shape, eyes, nose, lips, jawline and age, natural skin tones (never lightened or darkened), visible pores, and natural hair texture (keep curls and coils, do not straighten). Do not reshape, slim or beautify any face; no plastic or airbrushed skin. ";
+
+      const END = " Photographic realism: natural skin texture with visible pores, true-to-life proportions and hands, no over-smoothed skin, no distortion, no extra fingers, no text, logos or watermarks. One sharp, finished professional photograph.";
+      /* ===== PROMPTS: your original 51 (group + image added) ===== */
+      const PROMPTS = [
+        { id: 1, title: "Cinematic Studio Headshot", group: "portraits", image: "images/portraits/cinematic-studio-headshot.jpg", titleAm: "ሲኒማዊ የስቱዲዮ ፎቶ", category: "Lifestyle & Fashion", useCase: "CV photo, LinkedIn profile", useCaseAm: "የሲቪ ፎቶ፣ ሊንክድኢን", input: "A clear front-facing selfie, shoulders visible", prompt: KEEP + "Chest-up studio portrait with a film-poster feel. Outfit: [[a black fine-knit polo or crisp white shirt open at the collar, sleeves rolled once||a black silk camisole under a sharp black blazer]]. Pose: body turned 30 degrees from camera, head turned back to the lens, chin slightly lowered, a calm assured gaze. Light: one large soft key from upper left at 45 degrees, a thin cool rim light on the right shoulder and jaw to separate from the backdrop, clear catchlights in both eyes, soft shadows that are never crushed. Backdrop: deep charcoal seamless with a faint warm gradient behind the head. 85mm lens, f/2, sharp on the nearest eye, subtle film grain, rich blacks with warm natural skin tones." + END, rw: true, short: "Use my uploaded photo as the identity reference and create a new photo of this same person: same face shape, features and age, natural skin tone and hair texture, visible pores; no plastic skin and no face reshaping. Chest-up on a charcoal studio backdrop. Outfit: white dress shirt, no tie, minimal silver watch. Calm confident gaze. Soft upper-left key light with subtle rim light, 85mm lens, warm neutral grade.", palette: ["#1F2937", "#0E1018", "#C9A961"], mood: "Quiet confidence", moodAm: "ጸጥተኛ መተማመን", variants: ["Make it black and white.", "Use warmer side light.", "Change the background to a soft grey gradient."], fix: "If the face drifts, add: preserve exact facial identity, skin texture, and natural expression.", tags: ["headshot", "studio", "professional"], testedOn: [], featured: false, before: "", examples: [], fit: "any", goals: ["cv", "profile", "business", "student"], type: "person" },
+        { id: 2, title: "Rugged Outdoor Portrait", group: "portraits", image: "images/portraits/rugged-outdoor-portrait.jpg", titleAm: "የቤት ውጭ ወንድ ፎቶ", category: "Lifestyle & Fashion", useCase: "Facebook cover, personal brand", useCaseAm: "የፌስቡክ ሽፋን", input: "A clear outdoor or indoor selfie, upper body visible", prompt: KEEP + "Upper-body portrait at golden hour in open highland country. Outfit: weathered olive field jacket over a heather-grey tee and a dark wool scarf loosely knotted. Pose: three-quarter turn, weight on one hip, gaze toward the horizon with a faint knowing half-smile, collar lifted by the breeze. Light: low sun from behind-left giving a golden rim along hair, jaw and shoulder, soft warm bounce on the face. Backdrop: layered hazy ridgelines in muted green and amber, softly out of focus. 50mm lens, f/2, natural pores and hair or stubble detail, warm amber-green grade with lifted shadows." + END, rw: true, short: "Use my uploaded photo as the identity reference and create a new photo of this same person: same face shape, features and age, natural skin tone and hair texture, visible pores; no plastic skin and no face reshaping. Upper-body on a blurred mountain. Outfit: worn olive field jacket over a plain tee. Calm grounded look off-camera. Warm low sun from the left with golden rim light, 50mm lens.", palette: ["#3F4A2E", "#8B6F47", "#D4A574"], mood: "Grounded warmth", moodAm: "ተፈጥሯዊ ሙቀት", variants: ["Use cooler morning light.", "Add subtle film grain.", "Change the background to a misty pine forest."], fix: "If the skin looks too smooth, add: keep visible pores and natural blemishes.", tags: ["outdoor", "golden hour", "editorial"], testedOn: [], featured: false, before: "", examples: [], fit: "any", goals: ["profile", "business"], type: "person" },
+        { id: 3, title: "Streetwear Fit Check", group: "fashion", image: "images/fashion/streetwear-fit-check.jpg", titleAm: "የመንገድ ልብስ ፎቶ", category: "Lifestyle & Fashion", useCase: "Instagram post, TikTok profile", useCaseAm: "የኢንስታግራም ፖስት", input: "A full-body or half-body photo, standing", prompt: KEEP + "Full-body street-style photo mid-stride, shot slightly from below to add height and presence. Outfit: oversized black leather jacket, wide-leg washed-grey cargo trousers, chunky white sneakers, layered silver chains, small rectangular sunglasses. Pose: walking toward camera, one hand in a pocket, head tilted, cool unbothered expression. Light: bright overcast sky with a faint warm sun-kiss on one side, crisp leather highlights. Backdrop: blurred brick shopfronts with one pop of colour, a yellow awning, for depth. 35mm lens, f/2.8, fast shutter freezing the stride, sharp fabric texture, clean cool-neutral editorial grade with slightly lifted blacks." + END, rw: true, short: "Use my uploaded photo as the identity reference and create a new photo of this same person: same face shape, features and age, natural skin tone and hair texture, visible pores; no plastic skin and no face reshaping. Full-body mid-stride on a city sidewalk. Outfit: oversized black leather jacket, wide-leg cargo trousers, chunky sneakers, small sunglasses. Overcast daylight, cool neutral grade, 35mm lens.", palette: ["#2B2B2B", "#3B82F6", "#E5E7EB"], mood: "Urban motion", moodAm: "የከተማ እንቅስቃሴ", variants: ["Make it all black.", "Add neon shop signs behind.", "Use a warm golden-hour tone."], fix: "If the outfit looks mismatched, add: keep the outfit consistent head-to-toe.", tags: ["streetwear", "urban", "fashion"], testedOn: [], featured: false, before: "", examples: [], fit: "any", goals: ["profile", "culture"], type: "person" },
+        { id: 4, title: "Black & White Editorial", group: "fashion", image: "images/fashion/black-white-editorial.jpg", titleAm: "ጥቁርና ነጭ ኤዲቶሪያል", category: "Lifestyle & Fashion", useCase: "Portfolio, artist profile", useCaseAm: "ፖርትፎሊዮ", input: "A clear portrait photo, chest up", prompt: KEEP + "Chest-up framing. Outfit: black turtleneck, minimal silver chain. Pose: three-quarter turn, chin slightly lifted, piercing gaze into the lens. Lighting: hard directional key light from the right, deep shadows on the left, crisp catchlights. Background: pure black. Shot on 85mm lens at f/2.8, sharp focus on the eyes, high-contrast monochrome, subtle film grain. Black and white." + END, short: "Use my uploaded photo as the identity reference and create a new photo of this same person: same face shape, features and age, natural skin tone and hair texture, visible pores; no plastic skin and no face reshaping. Chest-up on a pure black background. Outfit: black turtleneck, minimal silver chain. Three-quarter turn, chin lifted, piercing gaze. Hard key light from the right, high-contrast monochrome, 85mm lens.", palette: ["#0A0A0A", "#3F3F3F", "#F5F5F5"], mood: "High contrast", moodAm: "ከፍተኛ ንፅፅር", variants: ["Add a warm sepia tone.", "Soften the shadows on the face.", "Change the background to dark charcoal."], fix: "If the shadows are too dark, add: lift shadow detail on the face slightly.", tags: ["black and white", "editorial", "dramatic"], testedOn: [], featured: false, before: "", examples: [], fit: "any", goals: ["profile", "culture"], type: "person" },
+        { id: 5, title: "Luxury Library Portrait", group: "portraits", image: "images/portraits/luxury-library-portrait.jpg", titleAm: "የቤተ-መጻሕፍት ፎቶ", category: "Lifestyle & Fashion", useCase: "LinkedIn, personal brand", useCaseAm: "ሊንክድኢን", input: "A clear selfie or portrait, chest up", prompt: KEEP + "Chest-up framing. Outfit: tailored navy suit, white shirt, leather loafers. Pose: seated in a classic leather armchair, relaxed, calm confident gaze. Lighting: warm tungsten key from a floor lamp on the left, soft fill, deep background shadows. Background: blurred wooden bookshelves and leather furniture. Shot on 85mm lens at f/2, warm neutral colour grade, natural skin pores. Photorealistic." + END, short: "Use my uploaded photo as the identity reference and create a new photo of this same person: same face shape, features and age, natural skin tone and hair texture, visible pores; no plastic skin and no face reshaping. Chest-up seated in a leather armchair. Outfit: tailored navy suit, white shirt, leather loafers. Calm confident gaze. Warm tungsten key light from the left, blurred bookshelves, 85mm lens.", palette: ["#1E2A4A", "#4A2E1E", "#D4A574"], mood: "Quiet wealth", moodAm: "ጸጥተኛ ሀብት", variants: ["Make it black and white.", "Use cooler daylight.", "Change the background to a modern study."], fix: "If the pose looks awkward, add: keep the seated pose relaxed and natural.", tags: ["library", "lifestyle", "suit"], testedOn: [], featured: false, before: "", examples: [], fit: "any", goals: ["business", "cv"], type: "person" },
+        { id: 6, title: "Golden Hour Beach", group: "portraits", image: "images/portraits/golden-hour-beach.jpg", titleAm: "የወርቃማ ሰዓት የባህር ዳርቻ", category: "Lifestyle & Fashion", useCase: "Personal photo, profile", useCaseAm: "የግል ፎቶ", input: "A clear selfie, upper body", prompt: KEEP + "Upper-body framing on a quiet beach at sunset. Outfit: open white linen shirt over swim shorts, thin gold chain. Pose: looking off toward the ocean, wind gently moving the shirt. Lighting: warm low sun from the side creating a golden rim light on the hair and shoulders, long soft shadows on the sand. Background: blurred ocean waves and warm sunset sky. Shot on 50mm lens at f/1.8, natural skin texture, warm honey colour grade. Photorealistic." + END, short: "Use my uploaded photo as the identity reference and create a new photo of this same person: same face shape, features and age, natural skin tone and hair texture, visible pores; no plastic skin and no face reshaping. Upper-body on a quiet beach at sunset. Outfit: open white linen shirt over swim shorts. Looking off toward the ocean, wind moving the shirt. Warm low sun with golden rim light, 50mm lens.", palette: ["#D4A574", "#8B6F47", "#4A90B8"], mood: "Honey warmth", moodAm: "የማር ሙቀት", variants: ["Use a pink sunset tone.", "Change the beach to a rocky coastline.", "Add gentle wind in the hair."], fix: "If the sand looks fake, add: keep the sand and water realistic, not painted.", tags: ["beach", "golden hour", "summer"], testedOn: [], featured: false, before: "", examples: [], fit: "any", goals: ["profile"], type: "person" },
+        { id: 7, title: "Rainy Night Noir", group: "creative", image: "images/creative/rainy-night-noir.jpg", titleAm: "የዝናብ ሌሊት ፎቶ", category: "Lifestyle & Fashion", useCase: "Facebook profile, creative profile", useCaseAm: "የፌስቡክ ፕሮፋይል", input: "A clear selfie, upper body", prompt: KEEP + "Upper-body noir portrait standing under a single street lamp on a wet city street. Outfit: black trench coat with the collar turned up, damp shoulders, dark scarf. Pose: head slightly lowered, eyes lifted to the lens with quiet intensity, rain falling around but never hiding the face. Light: warm lamp from above-behind creating a bright rim on hair and shoulders and backlit rain streaks, soft cool fill from the side so the face stays readable. Backdrop: wet asphalt reflecting teal and amber city lights, creamy bokeh. 50mm lens, f/1.8, light mist, glossy reflections, teal-and-amber grade with strong contrast and detail kept in the shadows." + END, rw: true, short: "Use my uploaded photo as the identity reference and create a new photo of this same person: same face shape, features and age, natural skin tone and hair texture, visible pores; no plastic skin and no face reshaping. Upper-body under a streetlamp at night. Outfit: black trench coat, dark trousers, leather boots. Hands in pockets, direct gaze. Single warm streetlamp rim light, blurred blue city, 50mm lens.", palette: ["#0F172A", "#1E40AF", "#F59E0B"], mood: "Moody intensity", moodAm: "የስሜት ጥልቀት", variants: ["Make it black and white.", "Reduce the rain streaks.", "Use a purple neon background."], fix: "If the rain looks artificial, add: keep the rain streaks natural and subtle.", tags: ["rain", "night", "moody"], testedOn: [], featured: false, before: "", examples: [], fit: "any", goals: ["profile", "culture"], type: "person" },
+        { id: 8, title: "Rooftop Sunset", group: "portraits", image: "images/portraits/rooftop-sunset.jpg", titleAm: "የጣሪያ ላይ ፀሐይ መጥለቅ", category: "Lifestyle & Fashion", useCase: "Instagram, personal brand", useCaseAm: "የኢንስታግራም", input: "A clear selfie or half-body photo", prompt: KEEP + "Half-body framing on a city rooftop at sunset. Outfit: white linen shirt rolled at the sleeves, tailored cream trousers, brown leather loafers, thin gold watch. Pose: leaning on a rooftop railing, looking off toward the skyline. Lighting: warm sunset rim light from behind, gentle fill on the face, long soft shadows. Background: blurred city skyline, purple-orange gradient sky. Shot on 50mm lens at f/1.8, teal-and-amber colour grade. Photorealistic." + END, short: "Use my uploaded photo as the identity reference and create a new photo of this same person: same face shape, features and age, natural skin tone and hair texture, visible pores; no plastic skin and no face reshaping. Half-body on a city rooftop at sunset. Outfit: white linen shirt, cream trousers, brown loafers, thin gold watch. Leaning on the railing. Warm sunset rim light, blurred skyline, 50mm lens.", palette: ["#F59E0B", "#7C3AED", "#1F2937"], mood: "Skyline ease", moodAm: "የጣሪያ ላይ ምቾት", variants: ["Make it later evening.", "Change the skyline to mountains.", "Add a light breeze."], fix: "If the sky looks flat, add: keep the sky gradient natural and warm.", tags: ["rooftop", "sunset", "city"], testedOn: [], featured: false, before: "", examples: [], fit: "any", goals: ["profile"], type: "person" },
+        { id: 9, title: "Soft Beauty Editorial", group: "fashion", image: "images/fashion/soft-beauty-editorial.jpg", titleAm: "ለስላሳ የውበት ፎቶ", category: "Lifestyle & Fashion", useCase: "Instagram, beauty profile", useCaseAm: "የኢንስታግራም", input: "A clear front-facing selfie, shoulders up", prompt: KEEP + "Shoulders-up framing. Makeup: minimal, dewy skin, subtle gloss on the lips, clean brows, natural lashes. Pose: chin slightly lifted, calm direct gaze into the lens. Lighting: large octabox softbox from the front-left, gentle fill, soft catchlights. Background: warm beige seamless studio backdrop. Shot on 100mm macro lens at f/4, tack-sharp on the eyes and lips, natural skin detail. Photorealistic." + END, short: "Use my uploaded photo as the identity reference and create a new photo of this same person: same face shape, features and age, natural skin tone and hair texture, visible pores; no plastic skin and no face reshaping. Shoulders-up on a warm beige backdrop. Makeup: dewy skin, subtle lip gloss, clean brows. Chin slightly lifted, calm gaze. Large softbox from the front-left, soft catchlights, 100mm macro.", palette: ["#F4D9A8", "#C8863A", "#2B1D12"], mood: "Soft glow", moodAm: "ለስላሳ ብርሃን", variants: ["Make it black and white.", "Use warmer honey light.", "Change the backdrop to cool grey."], fix: "If the skin looks too smooth, add: keep visible pores and natural texture.", tags: ["beauty", "editorial", "soft"], testedOn: [], featured: false, before: "", examples: [], fit: "any", goals: ["profile", "business"], type: "person" },
+        { id: 10, title: "Golden Hour Glow", group: "portraits", image: "images/portraits/golden-hour-glow.jpg", titleAm: "የወርቃማ ሰዓት ብርሃን", category: "Lifestyle & Fashion", useCase: "Instagram post, profile photo", useCaseAm: "የግል ፕሮፋይል", input: "A clear selfie, upper body", prompt: KEEP + "Upper-body portrait in a wheat field during the last 30 minutes of sunlight. Outfit: [[a loose cream linen shirt open over a white tee||a flowing cream linen dress with thin straps]]. Pose: turned slightly away, looking back over the shoulder with a soft smile, a light breeze moving hair and fabric. Light: low sun behind-left creating a luminous golden rim on hair and cheek, gentle flare, soft bounce keeping the face bright. Backdrop: glowing golden grass fading into creamy bokeh. 85mm lens, f/1.8, natural pores and flyaway hair strands, honey-gold highlights with soft teal shadows, airy and warm." + END, rw: true, short: "Use my uploaded photo as the identity reference and create a new photo of this same person: same face shape, features and age, natural skin tone and hair texture, visible pores; no plastic skin and no face reshaping. Upper-body standing in a sunlit field. Outfit: flowing cream linen dress. Wind in the hair, soft gaze off-camera. Warm low sun with golden rim light, blurred golden field, 50mm lens.", palette: ["#F59E0B", "#FBBF24", "#7C6F4F"], mood: "Golden warmth", moodAm: "ወርቃማ ሙቀት", variants: ["Make it black and white.", "Use a softer sunset.", "Change the field to tall wheat."], fix: "If the light flare is too strong, add: keep the flare subtle and natural.", tags: ["golden hour", "glow", "warm"], testedOn: [], featured: false, before: "", examples: [], fit: "woman", goals: ["profile"], type: "person" },
+        { id: 11, title: "Vintage 90s Film", group: "fashion", image: "images/fashion/vintage-90s-film.jpg", titleAm: "የ90ዎቹ ፊልም", category: "Lifestyle & Fashion", useCase: "Throwback post, TikTok", useCaseAm: "የታይምላይን ፖስት", input: "Any clear portrait photo, chest up", prompt: KEEP + "Chest-up framing. Add the look of a late-1990s disposable-camera portrait: visible film grain, soft blur, light leaks, uneven exposure, warm nostalgic tones, slight vignette. Composition stays the same. Colour grade: warm yellows, faded greens, crushed blacks. Lighting: soft ambient daylight. Background: blurred everyday surroundings. Shot on 35mm point-and-shoot film aesthetic, photorealistic." + END, short: "Use my uploaded photo as the identity reference and create a new photo of this same person: same face shape, features and age, natural skin tone and hair texture, visible pores; no plastic skin and no face reshaping. Chest-up 90s disposable-camera look with visible grain, soft blur, light leaks, warm nostalgic tones. Soft ambient daylight, blurred everyday background, 35mm film aesthetic.", palette: ["#E8B466", "#6B7F3F", "#2B1D12"], mood: "Faded nostalgia", moodAm: "ያዘነ ትውስታ", variants: ["Make it more washed out.", "Add more light leaks.", "Use cooler film tones."], fix: "If the grain is too heavy, add: reduce grain slightly, keep the film feel.", tags: ["vintage", "90s", "film"], testedOn: [], featured: false, before: "", examples: [], fit: "any", goals: ["culture"], type: "person" },
+        { id: 12, title: "High-Fashion Studio", group: "fashion", image: "images/fashion/high-fashion-studio.jpg", titleAm: "የላቀ ፋሽን ስቱዲዮ", category: "Lifestyle & Fashion", useCase: "Portfolio, fashion profile", useCaseAm: "ፖርትፎሊዮ", input: "A clear portrait photo, chest up", prompt: KEEP + "Chest-up framing. Outfit: structured avant-garde blazer, bold earrings. Pose: strong angular pose, chin lifted, intense gaze into the lens. Lighting: hard single-source key light from the right, deep shadows on the left, crisp catchlights. Background: deep burgundy seamless studio backdrop. Shot on 85mm lens at f/1.8, medium-format quality, sharp focus on the eyes, subtle film grain. Photorealistic." + END, short: "Use my uploaded photo as the identity reference and create a new photo of this same person: same face shape, features and age, natural skin tone and hair texture, visible pores; no plastic skin and no face reshaping. Chest-up on a deep burgundy backdrop. Outfit: structured avant-garde blazer, bold earrings. Strong angular pose, chin lifted, intense gaze. Hard key light from the right, 85mm lens.", palette: ["#4A0E1F", "#2B1D12", "#C8863A"], mood: "Bold editorial", moodAm: "ደፊ ኤዲቶሪያል", variants: ["Make it black and white.", "Change the backdrop to dark green.", "Soften the fill light."], fix: "If the pose is stiff, add: keep the pose natural and editorial, not stiff.", tags: ["high fashion", "studio", "editorial"], testedOn: [], featured: false, before: "", examples: [], fit: "woman", goals: ["culture", "business"], type: "person" },
+        { id: 13, title: "Dreamy Aesthetic", group: "portraits", image: "images/portraits/dreamy-aesthetic.jpg", titleAm: "ህልማዊ ፎቶ", category: "Lifestyle & Fashion", useCase: "Profile photo, Instagram", useCaseAm: "የፕሮፋይል ፎቶ", input: "A clear selfie, chest up", prompt: KEEP + "Chest-up framing. Outfit: soft pastel knit cardigan over a white top, delicate gold necklace. Pose: hands gently resting near the collarbone, head tilted slightly, soft gaze into the lens. Lighting: diffused window light from the left, gentle shadows, soft catchlights. Background: blurred pastel wall with dried flowers. Shot on 85mm lens at f/2, natural skin pores, soft pastel colour grade. Photorealistic." + END, short: "Use my uploaded photo as the identity reference and create a new photo of this same person: same face shape, features and age, natural skin tone and hair texture, visible pores; no plastic skin and no face reshaping. Chest-up on a pastel wall. Outfit: soft pastel knit cardigan, white top, delicate gold necklace. Head tilted, soft gaze. Diffused window light from the left, blurred dried flowers, 85mm lens.", palette: ["#F4D9E8", "#C9B6D9", "#F4E9D9"], mood: "Soft pastel", moodAm: "ለስላሳ ቀለም", variants: ["Make it warmer.", "Add more dried flowers.", "Use a cooler pastel tone."], fix: "If the colours look washed out, add: keep colours soft but present.", tags: ["aesthetic", "dreamy", "pastel"], testedOn: [], featured: false, before: "", examples: [], fit: "any", goals: ["profile"], type: "person" },
+        { id: 14, title: "Rainy Window Reflection", group: "portraits", image: "images/portraits/rainy-window-reflection.jpg", titleAm: "የዝናብ መስኮት ፎቶ", category: "Lifestyle & Fashion", useCase: "Profile photo, mood post", useCaseAm: "የስሜት ፖስት", input: "A clear portrait photo, head and shoulders", prompt: KEEP + "Close-up framing. Pose: sitting by a rain-streaked window at night, forehead lightly resting against the glass, thoughtful expression. Outfit: soft neutral knit sweater. Lighting: cool blue city lights blurred through the rain, warm amber reflections on the glass, soft breath fog. Shot on 85mm lens at f/1.4, shallow depth of field, natural skin pores, melancholic colour grade — teal shadows, warm highlights. Photorealistic." + END, short: "Use my uploaded photo as the identity reference and create a new photo of this same person: same face shape, features and age, natural skin tone and hair texture, visible pores; no plastic skin and no face reshaping. Close-up by a rain-streaked window at night. Outfit: soft neutral knit sweater. Forehead lightly on the glass, thoughtful look. Cool blue city light, warm amber reflections, 85mm lens.", palette: ["#1E3A5F", "#3B82F6", "#F59E0B"], mood: "Quiet melancholy", moodAm: "ጸጥተኛ ሀዘን", variants: ["Make it black and white.", "Reduce the blue tint.", "Add a warm lamp glow."], fix: "If the mood is too dark, add: keep the face clearly visible.", tags: ["rain", "window", "moody"], testedOn: [], featured: false, before: "", examples: [], fit: "any", goals: ["profile"], type: "person" },
+        { id: 15, title: "Neon Street Night", group: "fashion", image: "images/fashion/neon-street-night.jpg", titleAm: "የኒዮን መንገድ ሌሊት", category: "Lifestyle & Fashion", useCase: "Instagram, TikTok profile", useCaseAm: "የቲክቶክ ፕሮፋይል", input: "A clear selfie, upper body", prompt: KEEP + "Upper-body framing in a narrow city alley at night. Outfit: black leather jacket over a fitted top, dark trousers. Pose: standing with hands in pockets, direct confident gaze into the camera. Lighting: magenta and cyan neon signs glowing on wet pavement, cool blue fill on one side, warm magenta rim on the other. Background: blurred neon signage, faint steam rising. Shot on 50mm lens at f/1.4, teal-and-magenta colour grade. Photorealistic." + END, short: "Use my uploaded photo as the identity reference and create a new photo of this same person: same face shape, features and age, natural skin tone and hair texture, visible pores; no plastic skin and no face reshaping. Upper-body in a narrow neon alley at night. Outfit: black leather jacket over a fitted top, dark trousers. Hands in pockets, direct gaze. Magenta and cyan neon light on wet pavement, 50mm lens.", palette: ["#EC4899", "#0EA5E9", "#1E1B4B"], mood: "Neon energy", moodAm: "የኒዮን ጉልበት", variants: ["Make it black and white.", "Use warmer pink neon.", "Add rain on the pavement."], fix: "If the neon is too intense, add: keep the neon glow natural and readable.", tags: ["neon", "night", "urban"], testedOn: [], featured: false, before: "", examples: [], fit: "any", goals: ["profile", "culture"], type: "person" },
+        { id: 16, title: "Old Money Countryside", group: "fashion", image: "images/fashion/old-money-countryside.jpg", titleAm: "የገጠር ሀብታም ፎቶ", category: "Lifestyle & Fashion", useCase: "Personal brand, Instagram", useCaseAm: "የግል ብራንድ", input: "A clear half-body or full-body photo", prompt: KEEP + "Half-body framing standing on the lawn of a countryside estate. Outfit: cream cable-knit polo, tailored beige trousers, brown leather loafers, silk scarf. Pose: one hand in pocket, looking off toward the manor with a soft smile. Lighting: soft overcast daylight, gentle shadows. Background: blurred manicured hedges and stone manor. Shot on 85mm lens at f/2, natural skin texture, warm neutral colour grade. Photorealistic." + END, short: "Use my uploaded photo as the identity reference and create a new photo of this same person: same face shape, features and age, natural skin tone and hair texture, visible pores; no plastic skin and no face reshaping. Half-body on a countryside lawn. Outfit: cream cable-knit polo, beige trousers, brown loafers, silk scarf. One hand in pocket, soft smile. Soft overcast daylight, blurred stone manor, 85mm lens.", palette: ["#C9B891", "#4A5D3A", "#2B2D1F"], mood: "Countryside calm", moodAm: "የገጠር ሰላም", variants: ["Make it black and white.", "Add a horse in the background.", "Use softer light."], fix: "If the pose is stiff, add: keep the pose relaxed and natural.", tags: ["countryside", "calm", "elegant"], testedOn: [], featured: false, before: "", examples: [], fit: "any", goals: ["profile", "business"], type: "person" },
+        { id: 17, title: "Golden Hour Close", group: "couples", image: "images/couples/golden-hour-close.jpg", titleAm: "የወርቃማ ሰዓት ጥብቅ ፎቶ", category: "Couple", useCase: "Anniversary, engagement", useCaseAm: "የፍቅር ፎቶ", input: "A clear photo of two people together, faces visible", prompt: KEEPG + "Waist-up couple portrait during golden hour, full of real intimacy. Outfits: coordinated warm neutrals, cream linen and soft sand knit. Pose: facing each other with foreheads touching, one softly laughing, hands loosely held between them. Light: warm low sun behind them creating a golden rim around hair and shoulders, soft bounce on both faces. Backdrop: open field with warm bokeh. 85mm lens, f/1.8, honey colour grade, candid emotion rather than stiff posing." + END, rw: true, short: "Keep both people's faces, natural skin tones, and hair exactly as they are. Waist-up outdoors at golden hour. Foreheads gently touching, soft smiles. Outfit: coordinated cream linen and beige. Warm sunset rim light, blurred open field, 85mm lens.", palette: ["#F59E0B", "#D4A574", "#7C3AED"], mood: "Romantic glow", moodAm: "የፍቅር ብርሃን", variants: ["Make it black and white.", "Use a softer sunset.", "Change the field to a beach."], fix: "If the faces drift, add: preserve both exact facial identities.", tags: ["couple", "golden hour", "romantic"], testedOn: [], featured: false, before: "", examples: [], fit: "any", goals: ["couple"], type: "person" },
+        { id: 18, title: "Black & White Studio", group: "couples", image: "images/couples/black-white-studio.jpg", titleAm: "ጥቁርና ነጭ ስቱዲዮ", category: "Couple", useCase: "Anniversary, save-the-date", useCaseAm: "የሰርግ የጥሪ ፎቶ", input: "A clear photo of two people together, waist up", prompt: KEEPG + "Waist-up framing. Pose: standing shoulder-to-shoulder, one slightly angled toward the other, both looking into the lens with calm confident expressions. Outfit: coordinated minimal black — a fitted turtleneck and a structured jacket. Lighting: hard directional key light from the left creating sharp shadows on the right, crisp catchlights. Background: pure black seamless. Shot on 85mm lens at f/2.8, high-contrast monochrome, subtle film grain. Black and white." + END, short: "Keep both people's faces, natural skin tones, and hair exactly as they are. Waist-up on a pure black backdrop. Shoulder-to-shoulder, calm confident gaze. Outfit: fitted black turtleneck and a structured jacket. Hard key light from the left, 85mm lens, high-contrast monochrome.", palette: ["#0A0A0A", "#4A4A4A", "#F5F5F5"], mood: "Classic contrast", moodAm: "ጥንታዊ ንፅፅር", variants: ["Add warm light.", "Use a grey backdrop.", "Make it sepia."], fix: "If the shadows hide the faces, add: lift shadow detail on both faces.", tags: ["couple", "black and white", "studio"], testedOn: [], featured: false, before: "", examples: [], fit: "any", goals: ["couple"], type: "person" },
+        { id: 19, title: "Candid Street Walking", group: "couples", image: "images/couples/candid-street-walking.jpg", titleAm: "የመንገድ ተፈጥሯዊ ፎቶ", category: "Couple", useCase: "Instagram, relationship post", useCaseAm: "የፍቅር ፖስት", input: "A clear photo of two people together", prompt: KEEPG + "Full-body framing walking through a quiet city street at dusk. Pose: mid-stride, hands loosely intertwined, one glancing at the other with a soft smile. Outfit: relaxed urban style — neutral coats, dark trousers, clean sneakers. Lighting: cool blue-hour ambient mixed with warm streetlamp glow. Background: blurred shopfronts and wet pavement reflections. Shot on 50mm lens at f/1.4, natural skin texture, teal-and-amber colour grade. Photorealistic." + END, short: "Keep both people's faces, natural skin tones, and hair exactly as they are. Full-body walking on a quiet city street at dusk. Hands loosely intertwined, mid-stride. Outfit: neutral coats, dark trousers, clean sneakers. Cool blue-hour ambient, warm streetlamp, 50mm lens.", palette: ["#1E3A5F", "#F59E0B", "#4A4A4A"], mood: "Urban candid", moodAm: "የከተማ ተፈጥሯዊ", variants: ["Make it black and white.", "Add more streetlights.", "Use warmer sunset light."], fix: "If the pose looks posed, add: keep the walking pose candid and natural.", tags: ["couple", "street", "candid"], testedOn: [], featured: false, before: "", examples: [], fit: "any", goals: ["couple"], type: "person" },
+        { id: 20, title: "Beach Embrace", group: "couples", image: "images/couples/beach-embrace.jpg", titleAm: "የባህር ዳርቻ ጥብቅ ፎቶ", category: "Couple", useCase: "Vacation, anniversary", useCaseAm: "የእረፍት ፎቶ", input: "A clear photo of two people together", prompt: KEEPG + "Half-body framing on a beach at sunset. Pose: one hugging the other from behind, both looking out toward the ocean. Outfit: relaxed linen and swimwear in warm neutral tones. Lighting: warm golden-hour sun from the side, long soft shadows on the sand. Background: blurred gentle waves and warm sunset sky. Shot on 85mm lens at f/1.8, natural skin texture, warm honey colour grade. Photorealistic." + END, short: "Keep both people's faces, natural skin tones, and hair exactly as they are. Half-body on a beach at sunset. One hugging the other from behind, both looking toward the ocean. Outfit: relaxed linen and swimwear in warm neutral tones. Warm golden-hour sun, 85mm lens.", palette: ["#D4A574", "#4A90B8", "#F59E0B"], mood: "Warm embrace", moodAm: "ሞቅ ያለ እቅፍ", variants: ["Make it black and white.", "Use a pink sunset.", "Change the sea to a calm lake."], fix: "If the water looks fake, add: keep the ocean waves realistic.", tags: ["couple", "beach", "sunset"], testedOn: [], featured: false, before: "", examples: [], fit: "any", goals: ["couple"], type: "person" },
+        { id: 21, title: "Vintage Wedding Portrait", group: "couples", image: "images/couples/vintage-wedding-portrait.jpg", titleAm: "የቪንቴጅ ሰርግ ፎቶ", category: "Couple", useCase: "Anniversary, wedding memory", useCaseAm: "የሰርግ ትውስታ", input: "A clear photo of two people together, faces visible", prompt: KEEPG + "Half-body framing. Pose: foreheads touching, both with soft contented smiles. Outfit: one person in a classic ivory gown with lace details and a delicate veil, the other in a dark vintage suit with a small boutonnière. Lighting: soft overcast daylight, gentle shadows, faint golden warmth. Background: blurred garden estate. Shot on 85mm lens at f/2, medium-format feel, natural skin texture, faded warm vintage colour grade with subtle grain. Photorealistic." + END, fix: "If the outfits look mismatched, add: keep the outfits period-appropriate and clean.", tags: ["couple", "wedding", "vintage"], goals: ["couple", "culture"] },
+        { id: 22, title: "LinkedIn Headshot", group: "professional", image: "images/professional/linkedin-headshot.jpg", titleAm: "የሊንክድኢን ፎቶ", category: "Professional", useCase: "CV photo, LinkedIn profile", useCaseAm: "የሲቪ ፎቶ፣ ሊንክድኢን", input: "A clear front-facing selfie, shoulders visible", prompt: KEEP + "Chest-up professional headshot that feels approachable and successful. Outfit: [[a navy blazer over a crisp white shirt, no tie||a navy blazer over a white silk blouse with a simple fine necklace]]. Pose: body angled 20 degrees, head tilted a few degrees, a warm natural smile with a hint of teeth, direct eye contact. Light: large soft window-style key from front-left with gentle fill, clean catchlights, soft shadow under the jaw. Backdrop: softly blurred bright modern office or light-grey wall with a gentle gradient. 85mm lens, f/2.8, razor-sharp eyes, natural skin tone, clean neutral grade that reads trustworthy and confident." + END, rw: true, fix: "If the smile looks forced, add: keep the smile natural and relaxed.", tags: ["linkedin", "headshot", "corporate"], goals: ["cv", "business"] },
+        { id: 23, title: "White Background Clean", group: "professional", image: "images/professional/white-background-clean.jpg", titleAm: "ነጭ ዳራ ፎቶ", category: "Professional", useCase: "CV photo, ID-style headshot", useCaseAm: "የሲቪ ፎቶ", input: "A clear front-facing selfie, shoulders visible", prompt: KEEP + "Chest-up framing, shoulders square. Outfit: plain white tee. Pose: facing the camera with a relaxed smile. Lighting: bright even studio light — large softbox front-on, subtle fill from below, no harsh shadows. Background: pure white. Shot on 85mm lens at f/2.8, sharp focus, natural skin texture with visible pores. Photorealistic." + END, fix: "If the white background looks grey, add: keep the background pure white.", tags: ["white background", "headshot", "clean"], goals: ["cv", "student"] },
+        { id: 24, title: "Executive Dark", group: "professional", image: "images/professional/executive-dark.jpg", titleAm: "የአስተዳዳሪ ፎቶ", category: "Professional", useCase: "LinkedIn, company profile", useCaseAm: "የኩባንያ ፕሮፋይል", input: "A clear front-facing selfie, shoulders visible", prompt: KEEP + "Chest-up framing. Outfit: tailored dark suit, crisp white shirt, subtle dark tie, minimal gold watch. Pose: arms loosely crossed, chin slightly lifted, calm confident gaze. Lighting: dramatic two-light setup — a soft key from the front-left and a subtle rim light from behind, deep shadows on the right. Background: deep charcoal seamless. Shot on 85mm lens at f/1.8, medium-format quality, sharp catchlights. Photorealistic." + END, fix: "If the shadows are too heavy, add: lift shadow detail on the face.", tags: ["executive", "dark", "corporate"], fit: "man", goals: ["cv", "business"] },
+        { id: 25, title: "Business Casual Gray", group: "professional", image: "images/professional/business-casual-gray.jpg", titleAm: "ቢዝነስ ካሱዋል ፎቶ", category: "Professional", useCase: "LinkedIn, About page", useCaseAm: "ሊንክድኢን", input: "A clear front-facing selfie, shoulders visible", prompt: KEEP + "Chest-up framing, shoulders square. Outfit: soft grey knit sweater over a collared shirt, minimal watch. Pose: warm confident smile into the lens. Lighting: soft key light from the front-left, gentle fill, subtle gradient on the backdrop. Background: neutral light-grey seamless. Shot on 85mm lens at f/2.8, sharp focus, natural skin texture, warm neutral colour grade. Photorealistic." + END, fix: "If the smile looks forced, add: keep the smile natural.", tags: ["business casual", "gray", "professional"], goals: ["cv", "business"] },
+        { id: 26, title: "Creative Agency Portrait", group: "professional", image: "images/professional/creative-agency-portrait.jpg", titleAm: "የክሪኤቲቭ ኤጀንሲ ፎቶ", category: "Professional", useCase: "Portfolio, agency profile", useCaseAm: "ፖርትፎሊዮ", input: "A clear half-body selfie", prompt: KEEP + "Half-body framing. Outfit: open blazer over a plain tee, minimal accessories. Pose: leaning slightly against a design table, arms loosely crossed, warm confident smile. Lighting: bright natural window light from the left, soft shadows. Background: blurred plants, art books, and design tools. Shot on 50mm lens at f/2, natural skin texture, warm colour grade. Photorealistic." + END, fix: "If the background is too busy, add: keep the background blurred and calm.", tags: ["creative", "agency", "editorial"], goals: ["business", "profile", "student"] },
+        { id: 27, title: "Startup Founder Outdoor", group: "professional", image: "images/professional/startup-founder-outdoor.jpg", titleAm: "የስታርትአፕ መስራች ፎቶ", category: "Professional", useCase: "Company about page, LinkedIn", useCaseAm: "የኩባንያ ገጽ", input: "A clear half-body selfie", prompt: KEEP + "Half-body framing on a city rooftop. Outfit: crisp white shirt with rolled sleeves, tailored trousers, minimal watch. Pose: one hand in pocket, other hand resting on the railing, calm confident gaze. Lighting: soft overcast daylight, gentle shadows. Background: blurred city skyline. Shot on 85mm lens at f/2, natural skin texture, cool neutral colour grade. Photorealistic." + END, fix: "If the pose is stiff, add: keep the pose relaxed and natural.", tags: ["founder", "outdoor", "startup"], goals: ["business", "profile"] },
+        { id: 28, title: "Foggy Forest", group: "creative", image: "images/creative/foggy-forest.jpg", titleAm: "የጭጋግ ደን", category: "Cinematic", useCase: "Moody profile, storytelling post", useCaseAm: "የስሜት ፕሮፋይል", input: "A clear selfie, upper body", prompt: KEEP + "Upper-body framing standing in a foggy forest at dawn. Outfit: long dark coat, muted tones. Pose: looking off into the mist with a thoughtful expression. Lighting: cool diffused morning light filtering through the trees, soft shadows, faint mist in the air. Background: blurred tall tree trunks and fog. Shot on 85mm lens at f/2, natural skin texture, cool muted green colour grade. Photorealistic." + END, fix: "If the fog hides the face, add: keep the face clearly visible.", tags: ["foggy", "forest", "atmospheric"], goals: ["profile", "culture"] },
+        { id: 29, title: "Desert Dune Epic", group: "creative", image: "images/creative/desert-dune-epic.jpg", titleAm: "የበረሃ አሸዋ ፎቶ", category: "Cinematic", useCase: "Personal post, storytelling", useCaseAm: "የግል ፖስት", input: "A clear selfie or half-body photo", prompt: KEEP + "Full-body framing standing in vast rolling desert dunes at golden hour. Outfit: flowing sand-coloured linen, thin scarf. Pose: standing alone, wind blowing through the fabric, looking toward the horizon. Lighting: warm low sun casting long shadows across the dunes, deep blue sky above. Shot on 35mm lens at f/4, deep focus, warm cinematic colour grade. Photorealistic." + END, fix: "If the sand looks flat, add: keep the dune shadows long and warm.", tags: ["desert", "epic", "dunes"], goals: ["culture", "profile"] },
+        { id: 30, title: "Subway Car", group: "creative", image: "images/creative/subway-car.jpg", titleAm: "የባቡር ሳጥን ፎቶ", category: "Cinematic", useCase: "Moody profile, urban story", useCaseAm: "የከተማ ፖስት", input: "A clear selfie, upper body", prompt: KEEP + "Upper-body framing seated in an empty subway car at night. Outfit: casual urban layers — coat over a hoodie. Pose: leaning slightly forward, forearms resting on the knees, direct gaze into the lens. Lighting: harsh overhead fluorescent light with a cool blue-green tint, faint reflections on the window. Background: blurred empty seats and passing tunnel lights. Shot on 50mm lens at f/1.4, cool teal colour grade. Photorealistic." + END, fix: "If the green tint is too strong, add: reduce the green tint, keep it cool.", tags: ["subway", "urban", "night"], goals: ["profile", "culture"] },
+        { id: 31, title: "Abandoned Warehouse", group: "creative", image: "images/creative/abandoned-warehouse.jpg", titleAm: "የተተወ መጋዘን ፎቶ", category: "Cinematic", useCase: "Creative post, moody profile", useCaseAm: "የፈጠራ ፖስት", input: "A clear selfie, upper body", prompt: KEEP + "Upper-body framing standing in a vast abandoned warehouse. Outfit: dark layered clothing, leather jacket. Pose: hands in pockets, direct gaze into the lens. Lighting: single shaft of light from a broken skylight above creating volumetric beams, deep shadows around. Background: blurred metal beams, dust motes floating in the light. Shot on 35mm lens at f/2, high-contrast cinematic colour grade. Photorealistic." + END, fix: "If the face is too dark, add: keep the face clearly lit.", tags: ["abandoned", "warehouse", "dramatic"], goals: ["culture", "profile"] },
+        { id: 32, title: "Rain-Slicked Asphalt", group: "creative", image: "images/creative/rain-slicked-asphalt.jpg", titleAm: "የዝናብ አስፋልት ፎቶ", category: "Cinematic", useCase: "Moody profile, storytelling", useCaseAm: "የስሜት ፖስት", input: "A clear selfie or half-body photo", prompt: KEEP + "Half-body framing kneeling on rain-slicked asphalt at night, looking up at the camera. Outfit: dark wet leather jacket, dark trousers. Pose: one knee on the ground, hands resting on the thigh, intense gaze. Lighting: cool blue streetlamp glow, warm amber reflections on the wet ground, faint rain falling. Background: blurred urban street and reflections. Shot on 50mm lens at f/1.4, teal-and-amber colour grade. Photorealistic." + END, fix: "If the pose is awkward, add: keep the kneel stable and natural.", tags: ["rain", "asphalt", "dramatic"], goals: ["profile", "culture"] },
+        { id: 33, title: "Cyberpunk Alley", group: "creative", image: "images/creative/cyberpunk-alley.jpg", titleAm: "ሳይበርፐንክ ሌንጭ", category: "Cinematic", useCase: "Instagram, creative profile", useCaseAm: "የኢንስታግራም", input: "A clear selfie, upper body", prompt: KEEP + "Upper-body framing standing in a narrow neon-lit alley at night. Outfit: black techwear jacket, subtle reflective details. Pose: hands in pockets, direct gaze into the camera. Lighting: magenta, cyan, and purple neon signs glowing on wet pavement, faint steam rising. Background: blurred neon signage and dark alley. Shot on 50mm lens at f/1.4, teal-and-magenta colour grade. Photorealistic." + END, fix: "If the neon is too intense, add: keep the neon glow natural and readable.", tags: ["cyberpunk", "neon", "alley"], goals: ["culture", "profile"] },
+        { id: 34, title: "Train Window Rain", group: "creative", image: "images/creative/train-window-rain.jpg", titleAm: "የባቡር መስኮት ዝናብ", category: "Cinematic", useCase: "Moody profile, reflective post", useCaseAm: "የስሜት ፖስት", input: "A clear selfie, head and shoulders", prompt: KEEP + "Head-and-shoulders framing seated by the window of a moving train in the rain. Outfit: soft knit sweater, neutral tone. Pose: head resting against the window frame, thoughtful expression looking out at the rain. Lighting: cool blue daylight filtered through the rain-streaked glass, subtle warm reflections on the face. Background: blurred countryside passing by. Shot on 50mm lens at f/1.8, cool muted colour grade. Photorealistic." + END, fix: "If the reflection covers the face, add: keep the face clearly visible.", tags: ["train", "rain", "moody"], goals: ["profile", "culture"] },
+        { id: 35, title: "Chiaroscuro Portrait", group: "creative", image: "images/creative/chiaroscuro-portrait.jpg", titleAm: "የቺያሮስኩሮ ፎቶ", category: "Cinematic", useCase: "Artistic profile, portfolio", useCaseAm: "የጥበብ ፕሮፋይል", input: "A clear portrait photo, chest up", prompt: KEEP + "Chest-up framing. Outfit: dark minimal clothing. Pose: chin slightly lifted, one hand near the collar, direct intense gaze. Lighting: single hard source from the upper right, deep black shadows covering most of the face, sculpted highlights on the other side. Background: pure black. Shot on 85mm lens at f/2.8, high-contrast, painterly chiaroscuro. Photorealistic." + END, fix: "If the shadows are too deep, add: keep the far eye just visible.", tags: ["chiaroscuro", "dramatic", "painterly"], goals: ["profile", "culture"] },
+        { id: 36, title: "Corporate Clean Headshot", group: "professional", image: "images/professional/corporate-clean-headshot.jpg", titleAm: "ንጹህ የኮርፖሬት ፎቶ", category: "Professional", useCase: "CV photo, LinkedIn", useCaseAm: "የሲቪ ፎቶ", input: "A clear front-facing selfie, shoulders visible", prompt: KEEP + "Chest-up executive portrait with calm authority. Outfit: [[a charcoal suit and white shirt, no tie||a charcoal tailored blazer over a crisp ivory shell top]]. Pose: shoulders squared at a slight angle, chin level, composed closed-mouth smile and a steady gaze. Light: broad softbox from front-left, fill card on the right, a subtle hair light from behind. Backdrop: mid-grey gradient that lightens behind the head for depth. 85mm lens, f/4, whole face in focus, true neutral colour, fine skin texture preserved." + END, rw: true, fix: "If the smile looks forced, add: keep the smile natural and relaxed.", tags: ["corporate", "clean", "headshot"], goals: ["cv", "business"] },
+        { id: 37, title: "Outdoor Natural Headshot", group: "professional", image: "images/professional/outdoor-natural-headshot.jpg", titleAm: "የቤት ውጭ ተፈጥሯዊ ፎቶ", category: "Professional", useCase: "CV photo, About page", useCaseAm: "የሲቪ ፎቶ", input: "A clear front-facing selfie, shoulders visible", prompt: KEEP + "Chest-up framing. Outfit: casual button-up shirt in a soft neutral tone. Pose: relaxed shoulders, warm genuine smile, looking directly into the lens. Lighting: open-shade natural daylight — soft, even, with a gentle catchlight in the eyes. Background: blurred greenery. Shot on 85mm lens at f/2, natural skin texture, warm neutral colour grade. Photorealistic." + END, fix: "If the background looks busy, add: keep the background softly blurred.", tags: ["outdoor", "natural", "headshot"], goals: ["cv", "profile", "student"] },
+        { id: 38, title: "Studio Dramatic Headshot", group: "professional", image: "images/professional/studio-dramatic-headshot.jpg", titleAm: "ድራማቲክ ስቱዲዮ ፎቶ", category: "Professional", useCase: "Portfolio, speaker bio", useCaseAm: "ፖርትፎሊዮ", input: "A clear portrait photo, chest up", prompt: KEEP + "Chest-up framing. Outfit: fitted black turtleneck, minimal silver jewellery. Pose: three-quarter turn, chin lifted, direct and confident gaze. Lighting: hard key light from the right creating sharp contrast on the left cheek, crisp catchlights. Background: deep charcoal seamless. Shot on 85mm lens at f/2, sharp focus, natural skin texture. Photorealistic." + END, fix: "If the shadows are too heavy, add: keep the far side of the face readable.", tags: ["studio", "dramatic", "headshot"], goals: ["cv", "business"] },
+        { id: 39, title: "Black & White Headshot", group: "professional", image: "images/professional/black-white-headshot.jpg", titleAm: "ጥቁርና ነጭ ፎቶ", category: "Professional", useCase: "CV photo, artist profile", useCaseAm: "የሲቪ ፎቶ", input: "A clear front-facing selfie, shoulders visible", prompt: KEEP + "Chest-up framing, shoulders square. Outfit: dark fitted clothing, minimal accessories. Pose: calm confident gaze into the lens. Lighting: large softbox from the front-left, subtle fill from below, soft gradient shadow on the right of the face. Background: neutral mid-grey seamless. Shot on 85mm lens at f/2.8, high-contrast monochrome with natural skin tones, subtle film grain. Black and white." + END, fix: "If the background looks flat, add: keep a soft gradient on the backdrop.", tags: ["black and white", "headshot", "classic"], goals: ["cv", "profile", "student"] },
+        { id: 40, title: "Hollywood 1940s", group: "creative", image: "images/creative/hollywood-1940s.jpg", titleAm: "የ1940ዎቹ ሆሊውድ ፎቶ", category: "Vintage", useCase: "Artistic profile, throwback post", useCaseAm: "የጥበብ ፕሮፋይል", input: "A clear portrait photo, chest up", prompt: KEEP + "Chest-up framing. Outfit: tailored suit with a classic tie. Pose: seated with one hand near the jaw, chin slightly lifted, thoughtful expression. Lighting: dramatic single key light from the upper left, deep shadows on the right, subtle warm glow. Background: dark velvet drapery. Shot on 85mm lens at f/2, high-contrast monochrome with warm sepia grade, subtle grain, classic film look. Photorealistic." + END, fix: "If the sepia is too strong, add: keep the skin tone natural under the sepia.", tags: ["vintage", "1940s", "hollywood"], fit: "man", goals: ["culture", "profile"] },
+        { id: 41, title: "70s Kodachrome", group: "creative", image: "images/creative/70s-kodachrome.jpg", titleAm: "የ70ዎቹ ኮዳክሮም", category: "Vintage", useCase: "Throwback post, artistic profile", useCaseAm: "የታይምላይን ፖስት", input: "Any clear portrait photo, chest up", prompt: KEEP + "Chest-up framing. Add the look of a warm 1970s film portrait: saturated warm oranges and amber tones, visible film grain, subtle light leaks, slight soft-focus blur, slight colour shift, gentle vignette. Outfit: 70s-inspired knit shirt. Pose: relaxed, natural. Lighting: warm afternoon sun from the side, gentle shadows. Background: blurred sunny suburban street. Photorealistic, authentic 70s film aesthetic." + END, fix: "If the colour shift is too strong, add: keep the skin tone natural.", tags: ["vintage", "70s", "kodachrome"], goals: ["culture", "profile"] },
+        { id: 42, title: "Disco 80s Flash", group: "creative", image: "images/creative/disco-80s-flash.jpg", titleAm: "የ80ዎቹ ዲስኮ ፍላሽ", category: "Vintage", useCase: "Throwback post, party memory", useCaseAm: "የድግስ ትውስታ", input: "A clear photo, upper body", prompt: KEEP + "Upper-body framing. Add the look of a 1980s party flash photograph: harsh direct on-camera flash, high contrast, warm magenta and cool blue ambient club lights. Outfit: neon-accented 80s party wear. Pose: mid-motion, glancing over the shoulder. Background: blurred club interior with scattered light. Shot on 35mm film, visible grain, slight overexposure on the highlights. Photorealistic, authentic 80s party aesthetic." + END, fix: "If the flash is too harsh, add: keep the face readable, not blown out.", tags: ["vintage", "80s", "disco"], goals: ["culture"] },
+        { id: 43, title: "Polaroid Square", group: "creative", image: "images/creative/polaroid-square.jpg", titleAm: "ፖላሮይድ ካሬ", category: "Vintage", useCase: "Instagram, aesthetic post", useCaseAm: "የኢንስታግራም", input: "Any clear portrait photo, chest up", prompt: KEEP + "Chest-up framing in a Polaroid square format with a white border. Add: warm faded tones, slight colour shift toward yellows and browns, fine grain, subtle light leak at the edge, soft contrast, faint fingerprint texture on the border. Composition stays the same. Lighting: soft ambient room light. Photorealistic, authentic polaroid aesthetic." + END, fix: "If the effect looks too digital, add: keep the fade natural and film-like.", tags: ["vintage", "polaroid", "square"], goals: ["culture", "profile"] },
+        { id: 44, title: "Watercolour Portrait", group: "creative", image: "images/creative/watercolour-portrait.jpg", titleAm: "የውሃ ቀለም ፎቶ", category: "Artistic", useCase: "Art profile, creative post", useCaseAm: "የጥበብ ፕሮፋይል", input: "A clear portrait photo, chest up", prompt: KEEP + "Chest-up portrait reimagined as a gallery-quality watercolour and ink painting. Keep the face precisely drawn and instantly recognisable, with fine ink linework on the eyes, brows and lips, and loose wet-on-wet washes for clothing and hair. Palette: warm natural skin tones with soft indigo and rose accents, a few intentional paint splashes and bleeding edges. Visible cold-press paper texture, generous white paper around the figure, one bold colour wash behind the head. Elegant, expressive, hand-painted; not a photo filter.", rw: true, fix: "If the watercolour looks muddy, add: keep the washes clean and light.", tags: ["artistic", "watercolour", "painterly"], goals: ["culture"] },
+        { id: 45, title: "Oil Painting Master", group: "creative", image: "images/creative/oil-painting-master.jpg", titleAm: "የዘይት ሥዕል ፎቶ", category: "Artistic", useCase: "Art profile, portfolio", useCaseAm: "የጥበብ ፖርትፎሊዮ", input: "A clear portrait photo, chest up", prompt: KEEP + "Chest-up framing. Style: rich oil paint texture, visible brush strokes, chiaroscuro lighting, warm earth tones and deep background shadows, subtle craquelure, painterly skin tones, gold-tinted highlights. Keep the pose and framing from the reference. Classical composition inspired by old-master portraits. High resolution, museum-quality classical painting. Painterly.", fix: "If the paint looks too smooth, add: keep the visible brush strokes.", tags: ["artistic", "oil painting", "classical"], goals: ["culture"] },
+        { id: 46, title: "Comic Book Hero", group: "creative", image: "images/creative/comic-book-hero.jpg", titleAm: "የኮሚክ ጀግና ፎቶ", category: "Artistic", useCase: "Fun post, gaming profile", useCaseAm: "የጨዋታ ፕሮፋይል", input: "A clear portrait photo, chest up", prompt: KEEP + "Chest-up framing. Style: bold comic book illustration — strong black ink outlines, dynamic shading with cross-hatching and screentone, saturated primary colours. Background: comic panel with halftone dots and bold speed lines. Modern graphic novel aesthetic. High resolution, vivid ink and colour, professional comic art quality. Graphic illustration.", fix: "If the outlines are too thick, add: keep the outlines clean and controlled.", tags: ["artistic", "comic", "hero"], goals: ["culture", "profile"] },
+        { id: 47, title: "Renaissance Noble", group: "creative", image: "images/creative/renaissance-noble.jpg", titleAm: "የህዳሴ መኳንንት ፎቶ", category: "Artistic", useCase: "Art profile, elegant post", useCaseAm: "የጥበብ ፕሮፋይል", input: "A clear portrait photo, chest up", prompt: KEEP + "Chest-up framing. Style: classical Renaissance painting — soft sfumato, oil on canvas, elegant drapery, gold-accented clothing, deep shadowed background with subtle landscape, refined palette of earth tones and jewel colours. Keep the pose and framing from the reference. High resolution, museum-quality Renaissance portrait. Painterly.", fix: "If the drapery looks flat, add: keep the fabric folds soft and detailed.", tags: ["artistic", "renaissance", "classical"], goals: ["culture"] },
+        { id: 48, title: "Yacht Deck Golden Hour", group: "fashion", image: "images/fashion/yacht-deck-golden-hour.jpg", titleAm: "የያችት ላይ ወርቃማ ሰዓት", category: "Luxury", useCase: "Luxury profile, vacation post", useCaseAm: "የእረፍት ፎቶ", input: "A clear half-body or full-body photo", prompt: KEEP + "Full-body quiet-luxury portrait on a white yacht at golden hour. Outfit: [[a cream linen shirt with sleeves rolled, tailored sand trousers, brown loafers and a thin gold watch||a flowing ivory linen set with wide-leg trousers, thin gold jewellery and hair in a low sleek knot]]. Pose: leaning on the railing, body angled, looking toward the horizon with a calm half-smile, breeze in the clothing. Light: warm low sun from the side with a glowing rim on the profile, soft bounce from the white deck. Backdrop: deep blue sea and a hazy coastline. 70mm lens, f/2.8, warm cinematic grade, crisp fabric detail." + END, rw: true, fix: "If the sea looks painted, add: keep the water realistic with small waves.", tags: ["yacht", "golden hour", "coastal"], goals: ["business", "profile"] },
+        { id: 49, title: "Private Jet Lounge", group: "fashion", image: "images/fashion/private-jet-lounge.jpg", titleAm: "የግል ጄት ላውንጅ", category: "Luxury", useCase: "Business travel", useCaseAm: "የቢዝነስ ጉዞ", input: "A clear half-body selfie", prompt: KEEP + "Half-body framing seated in the cabin of a private jet. Outfit: tailored dark blazer over a plain white tee, subtle gold jewellery. Pose: relaxed, one arm on the seat armrest, glancing out the window with a calm expression. Lighting: warm interior cabin light, cool ambient from the window, gentle rim light. Background: blurred leather seats, wood panels, and a glimpse of sky through the window. Shot on 50mm lens at f/2, warm cinematic colour grade. Photorealistic." + END, fix: "If the cabin looks fake, add: keep the leather and wood surfaces realistic.", tags: ["jet", "travel", "business"], goals: ["business", "profile"] },
+        { id: 50, title: "Marble Penthouse", group: "fashion", image: "images/fashion/marble-penthouse.jpg", titleAm: "የእምነበረድ ፔንትሃውስ", category: "Luxury", useCase: "Business profile, real estate", useCaseAm: "የሪል እስቴት ፎቶ", input: "A clear half-body photo", prompt: KEEP + "Half-body framing standing in a modern marble penthouse. Outfit: high-end minimal — a tailored dark suit. Pose: standing with one hand resting on a marble counter, direct confident gaze. Lighting: warm golden-hour sunlight streaming through floor-to-ceiling windows, soft rim light on the shoulders. Background: blurred marble surfaces, city skyline through the windows. Shot on 50mm lens at f/2, warm luxury colour grade. Photorealistic." + END, fix: "If the marble looks fake, add: keep the marble veins subtle and realistic.", tags: ["penthouse", "marble", "business"], goals: ["business", "product"] },
+        { id: 51, title: "Vintage Sports Car Scene", group: "fashion", image: "images/fashion/vintage-sports-car-scene.jpg", titleAm: "የቪንቴጅ መኪና ፎቶ", category: "Luxury", useCase: "Car culture post", useCaseAm: "የመኪና ፖስት", input: "A clear half-body photo", prompt: KEEP + "Half-body framing leaning against a vintage red sports car on a scenic coastal road. Outfit: cream linen shirt with rolled sleeves, tailored beige trousers, brown leather loafers, vintage sunglasses. Pose: one hand on the car, looking off toward the sea. Lighting: warm golden-hour sun from the side, gentle highlights on the car and hair. Background: blurred coastal cliffs and deep blue sea. Shot on 50mm lens at f/2, warm cinematic colour grade. Photorealistic." + END, fix: "If the car looks generic, add: keep the classic car shape realistic.", tags: ["vintage car", "coastal", "product"], goals: ["business", "product", "profile"] }
+      ];
+      /* ===== NEW PROMPTS (written for the empty categories; edit freely) ===== */
+      const NEW = [
+        { id: 52, title: "Habesha Cultural Portrait", titleAm: "የሐበሻ ባህላዊ ፎቶ", category: "Ethiopian Style", group: "ethiopian", image: "images/ethiopian/habesha-cultural-portrait.jpg", useCase: "Cultural celebration, profile photo", input: "A clear front-facing selfie, shoulders visible", prompt: KEEP + "Chest-up framing. Outfit: traditional white handwoven Ethiopian cotton cultural dress or shirt with a colourful woven tilet border, worn with quiet dignity. Pose: calm, proud gaze, shoulders square. Lighting: soft window light from the left, warm fill. Background: warm earthy interior with a blurred woven basket and handwoven textiles. Shot on 85mm lens at f/2, warm natural colour grade. Photorealistic." + END, fix: "If the outfit looks generic, add: keep the white cotton and woven border authentic and simple.", tags: ["habesha", "traditional", "culture"], goals: ["culture", "profile"] },
+        { id: 53, title: "Addis Street Golden Hour", titleAm: "የአዲስ አበባ ወርቃማ ሰዓት", category: "Ethiopian Style", group: "ethiopian", image: "images/ethiopian/addis-street-golden-hour.jpg", useCase: "Instagram, travel memory", input: "A clear selfie or half-body photo", prompt: KEEP + "Half-body framing. Outfit: tailored denim jacket over a white tee. Pose: walking slowly, glancing back over the shoulder with a relaxed smile. Lighting: warm low afternoon sun from behind, soft rim light. Background: blurred Addis Ababa street with eucalyptus trees, light-blue minibuses and hillside buildings. Shot on 50mm lens at f/2, warm cinematic colour grade. Photorealistic." + END, fix: "If the street looks wrong, add: keep the background a realistic Ethiopian city street.", tags: ["addis ababa", "street", "golden hour"], goals: ["profile", "culture"] },
+        { id: 54, title: "Lalibela Stone Church", titleAm: "የላሊበላ ቤተ-ክርስቲያን", category: "Ethiopian Style", group: "ethiopian", image: "images/ethiopian/lalibela-stone-church.jpg", useCase: "Heritage travel, storytelling post", input: "A clear half-body or full-body photo", prompt: KEEP + "Half-body framing standing in the courtyard of a rock-hewn stone church. Outfit: white cotton netela shawl draped over simple neutral clothes. Pose: still, looking slightly off camera. Lighting: soft early-morning sun raking across the carved red-brown rock. Background: ancient stone walls and steps, softly blurred. Shot on 35mm lens at f/2.8, warm earthy colour grade. Photorealistic and respectful." + END, fix: "If the architecture looks fantasy-like, add: keep the church realistic, carved from plain rock.", tags: ["lalibela", "heritage", "travel"], goals: ["culture", "profile"] },
+        { id: 55, title: "Ankara Print Editorial", titleAm: "የአንካራ ህትመት ኤዲቶሪያል", category: "African Style", group: "ethiopian", image: "images/ethiopian/ankara-print-editorial.jpg", useCase: "Fashion profile, creative portfolio", input: "A clear portrait photo, chest up", prompt: KEEP + "Chest-up fashion framing. Outfit: tailored outfit in bold African wax-print fabric with geometric patterns in rich colour. Pose: confident, chin slightly raised, one hand at the collar. Lighting: bright soft beauty light with a gentle edge light. Background: seamless warm mustard studio backdrop. Shot on 85mm lens at f/2.8, vivid but natural colour grade. Photorealistic." + END, fix: "If the pattern looks messy, add: keep the print crisp, symmetrical and well fitted.", tags: ["african", "wax print", "fashion"], goals: ["profile", "culture"] },
+        { id: 56, title: "Coffee Ceremony Moment", titleAm: "የቡና ሥነ-ሥርዓት", category: "Ethiopian Style", group: "ethiopian", image: "images/ethiopian/coffee-ceremony-moment.jpg", useCase: "Cultural story, family memory", input: "A clear half-body photo, sitting if possible", prompt: KEEP + "Half-body framing seated beside a traditional Ethiopian coffee ceremony set: clay jebena, small cups on a tray, fresh grass on the floor and rising incense smoke. Outfit: white cotton cultural dress or shirt. Pose: pouring coffee gently, warm smile. Lighting: soft warm window light with a gentle haze from the smoke. Background: cosy home interior, blurred. Shot on 50mm lens at f/2, warm natural colour grade. Photorealistic." + END, fix: "If the set looks off, add: keep the jebena and cups simple and traditional.", tags: ["coffee", "ceremony", "culture"], goals: ["culture", "profile"] },
+        { id: 57, title: "Friends Caf\u00e9 Laugh", titleAm: "የጓደኞች ካፌ ሳቅ", category: "Friends & Family", group: "friends", image: "images/celebrations/friends-caf-laugh.jpg", useCase: "Friends post, group memory", input: "A clear photo of two to four people together, faces visible", prompt: KEEPG + "Medium group framing around a caf\u00e9 table, everyone laughing naturally and leaning in. Outfits: relaxed coordinated casual clothes in warm tones. Lighting: soft window light, gentle highlights on faces. Background: cosy caf\u00e9 with blurred plants and warm lamps. Shot on 35mm lens at f/2, warm film colour grade. Photorealistic." + END, fix: "If faces drift, add: keep every person's exact identity and natural expression.", tags: ["friends", "cafe", "group"], goals: ["profile"] },
+        { id: 58, title: "Warm Family Portrait", titleAm: "ሞቅ ያለ የቤተሰብ ፎቶ", category: "Friends & Family", group: "friends", image: "images/celebrations/warm-family-portrait.jpg", useCase: "Family memory, holiday card", input: "A clear photo of the whole family, faces visible", prompt: KEEPG + "Full family framing, everyone close together with relaxed smiles, children and elders at natural heights. Outfits: coordinated neutral and earth tones, clean and comfortable. Lighting: soft golden window light, even and flattering. Background: warm living room with blurred greenery and soft textures. Shot on 50mm lens at f/4, warm natural colour grade. Photorealistic." + END, fix: "If someone's face changes, add: preserve each person's age, face and expression exactly.", tags: ["family", "portrait", "warm"], goals: ["profile"] },
+        { id: 59, title: "Birthday Candle Glow", titleAm: "የልደት ሻማ ብርሃን", category: "Birthday", group: "birthday", image: "images/celebrations/birthday-candle-glow.jpg", useCase: "Birthday post, special day", input: "A clear selfie, upper body", prompt: KEEP + "Chest-up framing holding a birthday cake with lit candles, about to make a wish with a happy smile. Outfit: stylish smart-casual outfit with a small gold accessory. Lighting: warm candlelight glowing on the face with soft fill. Background: dark room with golden bokeh lights and a few balloons. Shot on 50mm lens at f/1.8, warm cinematic colour grade. Photorealistic." + END, fix: "If the candles look odd, add: keep the cake and flames simple and realistic.", tags: ["birthday", "cake", "candles"], goals: ["profile"] },
+        { id: 60, title: "Balloon Party Glam", titleAm: "የፊኛ ድግስ ፎቶ", category: "Birthday", group: "birthday", image: "images/celebrations/balloon-party-glam.jpg", useCase: "Birthday photoshoot, celebration", input: "A clear half-body photo", prompt: KEEP + "Half-body framing in front of a colourful balloon arch with falling confetti. Outfit: bright festive outfit with a sparkle accent. Pose: joyful, arms open, laughing. Lighting: bright soft party light with glossy highlights. Background: pastel and gold balloons, streamers and a 'Happy Birthday' banner. Shot on 35mm lens at f/2.8, vibrant natural colour grade. Photorealistic." + END, fix: "If the banner text looks garbled, add: keep the banner blank or simple.", tags: ["birthday", "balloons", "party"], goals: ["profile"] },
+        { id: 61, title: "Modern Habesha Editorial", category: "Habesha Fashion", group: "ethiopian", image: "images/ethiopian/modern-habesha-editorial.jpg", who: "Women", fit: "woman", desc: "Elegant white Habesha kemis in a modern magazine shoot.", useCase: "Elegant white Habesha kemis in a modern magazine shoot.", prompt: KEEP + "Transform the reference photo into a modern Habesha fashion editorial. Dress the subject in an elegant white cotton habesha kemis with fine gold-and-green hand-woven tilet embroidery on the neckline and hem, hair in neat braids with one delicate gold accessory. Three-quarter pose, one hand lightly on the embroidered border, serene gaze just off camera. Setting: minimalist sunlit studio, warm sand plaster wall, a single woven basket as accent. Large soft window light from the left, gentle fill. Vertical magazine framing, 85mm lens, shallow depth of field, warm natural grade, realistic cotton weave and embroidery detail." + END, tags: ["habesha", "kemis", "editorial"], goals: ["culture", "profile"] },
+        { id: 62, title: "Habesha Gentleman Courtyard", category: "Traditional Ethiopian", group: "ethiopian", image: "images/ethiopian/habesha-gentleman-courtyard.jpg", who: "Men", fit: "man", desc: "Crisp white traditional Ethiopian outfit in a sunlit courtyard.", useCase: "Crisp white traditional Ethiopian outfit in a sunlit courtyard.", prompt: KEEP + "Transform the reference photo into a dignified traditional Ethiopian portrait. Dress the subject in a crisp white cotton habesha shirt with a hand-woven embroidered chest panel and matching trousers, a fine white netela draped over one shoulder. Standing tall, one hand relaxed at the chest, calm proud expression. Setting: sunlit stone courtyard with green leaves and a whitewashed wall. Warm late-morning sun with soft open shade on the face. Half-body framing, 85mm lens, f/2, warm natural colour grade, realistic cotton texture." + END, tags: ["habesha", "traditional", "menswear"], goals: ["culture", "profile"] },
+        { id: 63, title: "Ethiopian Wedding Golden Hour", category: "Wedding Portrait", group: "ethiopian", image: "images/ethiopian/ethiopian-wedding-golden-hour.jpg", who: "Couples", fit: "any", desc: "Matching white-and-gold attire at a garden wedding portrait.", useCase: "Matching white-and-gold attire at a garden wedding portrait.", prompt: KEEPG + "Transform the reference photo into an Ethiopian wedding-inspired couple portrait. Dress both in matching white traditional Ethiopian wedding attire with ornate gold embroidery and a ceremonial cape. Pose: standing close, foreheads almost touching, soft genuine smiles. Setting: lush garden at golden hour with hanging lanterns blurred in the background. Warm backlight with soft rim glow, gentle fill on faces. Waist-up framing, 85mm lens, f/1.8, rich warm colour grade, realistic embroidery and fabric detail." + END, tags: ["wedding", "couple", "ethiopian"], goals: ["couple", "culture"] },
+        { id: 64, title: "Addis Rooftop Streetwear", category: "Addis Urban", group: "ethiopian", image: "images/ethiopian/addis-rooftop-streetwear.jpg", who: "Everyone", fit: "any", desc: "Modern African streetwear on an Addis Ababa rooftop at blue hour.", useCase: "Modern African streetwear on an Addis Ababa rooftop at blue hour.", prompt: KEEP + "Transform the reference photo into a modern Addis Ababa streetwear campaign. Outfit: oversized earth-toned bomber jacket, cargo trousers, chunky cream sneakers, a thin gold chain. Low-angle full-body pose, one foot on a ledge, cool direct gaze. Setting: rooftop at blue hour with the city lights and the Entoto hills fading behind. Cool ambient sky light with a warm key from a hidden lamp, subtle haze. 28mm lens, f/2.8, teal-and-amber colour grade, sharp fabric detail." + END, tags: ["addis ababa", "streetwear", "rooftop"], goals: ["profile", "culture"] },
+        { id: 65, title: "Afro-Luxe Emerald Editorial", category: "African Luxury", group: "ethiopian", image: "images/ethiopian/afro-luxe-emerald-editorial.jpg", who: "Everyone", fit: "any", desc: "Contemporary African luxury fashion in emerald and gold.", useCase: "Contemporary African luxury fashion in emerald and gold.", prompt: KEEP + "Transform the reference photo into a contemporary African luxury fashion editorial. Outfit: structured emerald silk co-ord with sculpted shoulders, layered gold jewellery, a hint of traditional pattern in the trim. Pose: seated on a low gold stool, one arm draped on the knee, regal composed gaze. Setting: deep emerald seamless backdrop with a soft floor reflection. Large softbox key from the front-left, gold bounce fill, crisp edge light. Full-length framing, 70mm lens, f/4, rich saturated but natural grade." + END, tags: ["african", "luxury", "emerald"], goals: ["profile", "culture"] },
+        { id: 66, title: "Meskel Bonfire Glow", category: "Cultural Celebration", group: "ethiopian", image: "images/ethiopian/meskel-bonfire-glow.jpg", who: "Everyone", fit: "any", desc: "Warm firelight portrait inspired by the Meskel celebration.", useCase: "Warm firelight portrait inspired by the Meskel celebration.", prompt: KEEP + "Transform the reference photo into a respectful Meskel-inspired celebration portrait. Outfit: white cotton cultural clothing with a colourful woven border and a light white netela. Pose: chest-up, soft smile, gazing toward the flames. Setting: dusk, a tall bonfire blurred in the background with glowing sparks and softly out-of-focus gathered people. Warm firelight on one side of the face, cool blue dusk on the other. 85mm lens, f/1.8, rich amber-and-indigo grade." + END, tags: ["meskel", "celebration", "firelight"], goals: ["culture", "profile"] },
+        { id: 67, title: "Luxury Magazine Cover", category: "Cover Shoot", group: "fashion", image: "images/fashion/luxury-magazine-cover.jpg", who: "Everyone", fit: "any", desc: "A glossy luxury magazine cover composition.", useCase: "A glossy luxury magazine cover composition.", prompt: KEEP + "Transform the reference photo into a luxury magazine cover shoot. Outfit: [[a perfectly tailored black structured suit jacket over a crisp shirt||a sculpted black structured gown with refined jewellery]]. Pose: head slightly tilted, shoulders angled, confident direct gaze. Setting: seamless warm grey studio. Beauty lighting: large overhead softbox, subtle silver fill, crisp hair light. Vertical portrait composition with generous clean space above the head for a masthead; no text, logos or lettering anywhere. 85mm lens, f/5.6, polished editorial grade." + END, tags: ["magazine", "cover", "luxury"], goals: ["profile"] },
+        { id: 68, title: "Black Tie Marble Staircase", category: "Black Tie", group: "fashion", image: "images/fashion/black-tie-marble-staircase.jpg", who: "Everyone", fit: "any", desc: "Formal evening wear on a grand marble staircase.", useCase: "Formal evening wear on a grand marble staircase.", prompt: KEEP + "Transform the reference photo into a black-tie evening portrait. Outfit: [[a perfectly fitted black tuxedo with satin lapels and a bow tie||a floor-length midnight gown with a subtle side slit and minimal jewellery]]. Pose: standing on a grand marble staircase, one hand on the banister, poised half-turn toward camera. Setting: crystal chandelier glow and warm candlelit sconces. Soft warm key light, subtle rim, gentle reflections on marble. Full-length framing, 50mm lens, f/2.8, rich warm cinematic grade." + END, tags: ["black tie", "evening", "luxury"], goals: ["profile"] },
+        { id: 69, title: "Streetwear Flash Campaign", category: "Streetwear", group: "fashion", image: "images/fashion/streetwear-flash-campaign.jpg", who: "Everyone", fit: "any", desc: "Bold flash-lit streetwear campaign on raw concrete.", useCase: "Bold flash-lit streetwear campaign on raw concrete.", prompt: KEEP + "Transform the reference photo into a high-energy streetwear campaign. Outfit: oversized graphic-free hoodie, wide cargo trousers, layered chains, fresh sneakers. Pose: crouched low with arms on knees, intense gaze into the lens. Setting: raw concrete wall at night. Hard on-camera flash with a crisp shadow behind, slightly crushed blacks. 24mm lens, close wide-angle perspective, grainy film-flash aesthetic." + END, tags: ["streetwear", "flash", "campaign"], goals: ["profile"] },
+        { id: 70, title: "Graduation Magazine Portrait", category: "Graduation", group: "birthday", image: "images/celebrations/graduation-magazine-portrait.jpg", who: "Everyone", fit: "any", desc: "Proud graduate in a gown on a golden campus.", useCase: "Proud graduate in a gown on a golden campus.", prompt: KEEP + "Transform the reference photo into a graduation magazine portrait. Outfit: a black graduation gown and cap with a bright coloured stole, holding a rolled diploma. Pose: low-angle, chin lifted, proud wide smile. Setting: old stone campus arch with golden trees softly blurred, a few caps in the air behind. Warm golden-hour backlight with soft fill on the face. 35mm lens, f/2, warm optimistic colour grade." + END, tags: ["graduation", "graduate", "campus"], goals: ["student", "profile"] },
+        { id: 71, title: "Gold Birthday Editorial", category: "Birthday", group: "birthday", image: "images/celebrations/gold-birthday-editorial.jpg", who: "Everyone", fit: "any", desc: "Champagne-gold birthday shoot with frozen confetti.", useCase: "Champagne-gold birthday shoot with frozen confetti.", prompt: KEEP + "Transform the reference photo into a birthday editorial. Outfit: [[a champagne satin shirt with tailored trousers||a champagne satin dress with subtle sparkle]]. Pose: laughing, head tilted back, arms open, confetti frozen mid-air. Setting: clean studio with metallic gold balloons and a soft blush backdrop. Bright beauty lighting with sparkly highlights. 50mm lens, f/2.8, glossy warm grade." + END, tags: ["birthday", "gold", "confetti"], goals: ["profile"] },
+        { id: 72, title: "Birthday Rooftop Lights", category: "Birthday Night", group: "birthday", image: "images/celebrations/birthday-rooftop-lights.jpg", who: "Everyone", fit: "any", desc: "Night-city rooftop birthday under string lights.", useCase: "Night-city rooftop birthday under string lights.", prompt: KEEP + "Transform the reference photo into a birthday night portrait. Outfit: [[a smart dark blazer over a fitted shirt||an elegant evening dress or jumpsuit]]. Pose: leaning on a rooftop railing, holding a sparkler, warm smile. Setting: string lights overhead, city skyline glowing softly behind. Warm sparkler light on the face with cool blue night ambience. 35mm lens, f/1.8, dreamy bokeh, cinematic night grade." + END, tags: ["birthday", "rooftop", "night"], goals: ["profile"] },
+        { id: 73, title: "Rainy Taxi Window Noir", category: "Cinematic Night", group: "creative", image: "images/creative/rainy-taxi-window-noir.jpg", who: "Everyone", fit: "any", desc: "Moody neon portrait through a rain-streaked taxi window.", useCase: "Moody neon portrait through a rain-streaked taxi window.", prompt: KEEP + "Transform the reference photo into a cinematic night portrait seen through a rain-streaked taxi window. Outfit: dark trench coat with the collar up. Pose: gazing sideways at the passing lights, pensive and calm. Setting: raindrops on the glass, neon reflections in teal and magenta, wet city street blurred outside. Soft neon key light across the face. 50mm lens, f/1.4, anamorphic flares, subtle film grain, teal-and-magenta grade." + END, tags: ["rain", "neon", "cinematic"], goals: ["profile"] },
+        { id: 74, title: "Soft Morning Window Light", category: "Natural Portrait", group: "portraits", image: "images/portraits/soft-morning-window-light.jpg", who: "Everyone", fit: "any", desc: "Calm, natural portrait by a sunlit window.", useCase: "Calm, natural portrait by a sunlit window.", prompt: KEEP + "Transform the reference photo into a quiet natural portrait. Outfit: soft oatmeal linen shirt, no accessories. Pose: seated sideways by a window, relaxed shoulders, gentle genuine smile toward the camera. Setting: sheer white curtains, a plain warm wall, a small green plant. Soft diffused morning window light with gentle shadow falloff. 85mm lens, f/2, airy neutral colour grade." + END, tags: ["natural light", "window", "soft"], goals: ["profile"] },
+        { id: 75, title: "Executive Boardroom Portrait", category: "Business", group: "professional", image: "images/professional/executive-boardroom-portrait.jpg", who: "Everyone", fit: "any", desc: "Confident executive portrait in a glass boardroom.", useCase: "Confident executive portrait in a glass boardroom.", prompt: KEEP + "Transform the reference photo into a premium business portrait. Outfit: charcoal tailored suit, crisp white shirt, no clutter. Pose: arms folded loosely, shoulders turned slightly, confident approachable expression. Setting: modern glass boardroom with the city skyline softly blurred. Large soft key light from the front-left, subtle rim light. Chest-up framing, 85mm lens, f/2.8, clean neutral-cool grade." + END, tags: ["executive", "linkedin", "business"], goals: ["business", "cv", "profile"] },
+        { id: 76, title: "Healthcare Professional Portrait", category: "Business", group: "professional", image: "images/professional/healthcare-professional-portrait.jpg", who: "Everyone", fit: "any", desc: "Warm, trustworthy portrait for doctors and nurses.", useCase: "Warm, trustworthy portrait for doctors and nurses.", prompt: KEEP + "Transform the reference photo into a trustworthy healthcare portrait. Outfit: clean white coat over smart scrubs or shirt, stethoscope around the neck. Pose: relaxed upright stance, warm reassuring smile. Setting: bright hospital corridor softly blurred. Soft even light, gentle fill. Chest-up framing, 85mm lens, f/2.8, clean natural colour grade." + END, tags: ["doctor", "nurse", "healthcare"], goals: ["business", "cv", "profile"] },
+        { id: 77, title: "Afrofuturist Royalty", category: "Fantasy Portrait", group: "creative", image: "images/creative/afrofuturist-royalty.jpg", who: "Everyone", fit: "any", desc: "A glowing Afrofuturist royal portrait in violet and gold.", useCase: "A glowing Afrofuturist royal portrait in violet and gold.", prompt: KEEP + "Transform the reference photo into an Afrofuturist royal portrait. Outfit: sculpted iridescent robes with gold geometric collar and a refined crown. Pose: seated tall, chin lifted, calm commanding gaze. Setting: deep violet cosmic backdrop with soft stars and a gentle halo of light. Dramatic rim light in gold and violet. 70mm lens, f/2.8, rich saturated cinematic grade, detailed fabric and jewellery." + END, tags: ["afrofuturism", "fantasy", "royal"], goals: ["profile"] },
+        { id: 78, title: "Whiskey Lounge Gentleman", category: "Men's Style", group: "fashion", image: "images/fashion/whiskey-lounge-gentleman.jpg", who: "Men", fit: "man", desc: "Burgundy velvet blazer in a dim, amber-lit lounge.", useCase: "Burgundy velvet blazer in a dim, amber-lit lounge.", prompt: KEEP + "Transform the reference photo into a refined gentleman's lounge portrait. Outfit: burgundy velvet blazer over a black fitted knit, a slim watch, neatly groomed hair and beard. Pose: seated in a leather armchair leaning forward, forearms on knees, glass in hand, a subtle confident half-smile. Setting: dim private lounge with dark wood, brass details and softly blurred amber glassware. Low warm practical lamps with a soft key and deep, clean shadows. 50mm lens, f/1.8, rich amber-and-burgundy grade." + END, tags: ["gentleman", "velvet", "lounge"], goals: ["profile"] },
+        { id: 79, title: "Sharp Barbershop Portrait", category: "Men's Portrait", group: "portraits", image: "images/portraits/sharp-barbershop-portrait.jpg", who: "Men", fit: "man", desc: "Fresh-cut barbershop portrait with retro leather and brass.", useCase: "Fresh-cut barbershop portrait with retro leather and brass.", prompt: KEEP + "Transform the reference photo into a sharp barbershop portrait. Outfit: crisp white open-collar shirt with rolled sleeves, a clean fade haircut and neat beard line. Pose: leaning on a vintage leather barber chair, arms crossed, calm confident gaze. Setting: retro barbershop with brass fixtures, a large mirror and tiled floor, softly blurred. Warm tungsten light blended with soft window light, gentle rim on the beard and jaw. 50mm lens, f/2, warm contrasty grade." + END, tags: ["barber", "fresh cut", "menswear"], goals: ["profile"] },
+        { id: 80, title: "Silk Gown Golden Hour", category: "Women's Style", group: "fashion", image: "images/fashion/silk-gown-golden-hour.jpg", who: "Women", fit: "woman", desc: "Flowing champagne silk gown on a breezy sunset terrace.", useCase: "Flowing champagne silk gown on a breezy sunset terrace.", prompt: KEEP + "Transform the reference photo into a golden-hour fashion portrait. Outfit: a flowing champagne silk gown with a fluid train caught by the breeze, minimal gold earrings, hair softly styled. Pose: standing on a wide stone terrace, one hand lifting the fabric, chin slightly raised, serene gaze. Setting: soft rolling hills glowing in the distance. Warm backlit sun with gentle fill on the face. Full-length framing, 70mm lens, f/2.8, warm dreamy grade with realistic fabric motion." + END, tags: ["gown", "silk", "golden hour"], goals: ["profile"] },
+        { id: 81, title: "Pastel Brunch Glam", category: "Women's Portrait", group: "portraits", image: "images/portraits/pastel-brunch-glam.jpg", who: "Women", fit: "woman", desc: "Fresh pastel outfit on a flower-filled caf\u00e9 terrace.", useCase: "Fresh pastel outfit on a flower-filled caf\u00e9 terrace.", prompt: KEEP + "Transform the reference photo into a bright brunch lifestyle portrait. Outfit: a soft pastel blazer set with a delicate necklace, polished natural makeup, hair styled with gentle waves. Pose: seated at a caf\u00e9 table, laughing naturally with a coffee cup in hand. Setting: terrace covered in fresh flowers with soft greenery blurred behind. Bright diffused daylight with a gentle glow on the face. 50mm lens, f/2, airy pastel colour grade." + END, tags: ["brunch", "pastel", "lifestyle"], goals: ["profile"] }
+      ];
+      const ALL = PROMPTS.concat(NEW).map(p => Object.assign({ short: "", variants: [], fit: "any", goals: [], tags: [], fix: "", featured: false, style: p.group === "creative" ? "Creative" : "Realistic", who: p.fit === "man" ? "Men" : p.fit === "woman" ? "Women" : p.group === "couples" ? "Couples" : p.group === "friends" ? "Groups" : "Everyone", desc: p.useCase }, p)).map(p => p.rw ? Object.assign(p, { short: "" }) : p);
+
+      /* ===== CATEGORIES (key matches `group` in each prompt) ===== */
+      const GROUPS = [
+        { k: "portraits", en: "Portraits & Profile Photos", am: "ፎቶ እና ፕሮፋይል" },
+        { k: "professional", en: "Professional Photos", am: "ሙያዊ ፎቶዎች" },
+        { k: "fashion", en: "Fashion & Style", am: "ፋሽን እና ስታይል" },
+        { k: "ethiopian", en: "Ethiopian & African Style", am: "ኢትዮጵያዊ እና አፍሪካዊ ስታይል" },
+        { k: "couples", en: "Couples & Romance", am: "ጥንዶች እና ፍቅር" },
+        { k: "friends", en: "Friends & Family", am: "ጓደኞች እና ቤተሰብ" },
+        { k: "birthday", en: "Birthday & Special Moments", am: "ልደት እና ልዩ ቅጽበቶች" },
+        { k: "creative", en: "Cinematic & Creative", am: "ሲኒማዊ እና ፈጠራዊ" }];
+      const GOALS = { cv: ["CV photo", "የሲቪ ፎቶ"], profile: ["Profile photo", "ፕሮፋይል"], business: ["Business", "ቢዝነስ"], student: ["Student", "ተማሪ"], culture: ["Culture", "ባህል"], couple: ["Couples", "ጥንዶች"], product: ["Product", "ምርት"] };
+
+      /* ===== UI TEXT (English / Amharic) ===== */
+      const I = {
+        en: { nExplore: "Explore", nCat: "Categories", nHow: "How It Works", nAbout: "About", nBtn: "Explore Prompts", badge: "FREE AI PHOTO PROMPT LIBRARY", h1a: "Turn Your Photos Into", h1b: "Something Extraordinary.", lead: "Discover beautiful photo styles, copy a prompt, and transform your own pictures with AI.", c1: "Explore Gallery", c2: "How It Works", t1: "Free to explore", t2: "No account required", t3: "Easy to use", by: "Created by Yeabtsega", byS: "AI photo prompts, free for everyone", eb1: "Browse by style", h2a: "Find Your Next Look.", gp: "Explore different styles and discover prompts you can use on your own photos.", eb2: "Featured prompts", h2b: "All Categories", adv: "More options (goal, sort)", real: "Realistic", crea: "Creative", q1: "Choose a style you love", q2: "Copy its prompt", q3: "Upload your photo to Gemini or another AI tool and paste the prompt", gp2: "Tap any image to open its prompt, then copy it.", eb3: "Simple as 1, 2, 3", h2c: "How It Works", s1: "Choose a photo style", s1p: "Browse the gallery and open the look you love.", s2: "Copy the prompt", s2p: "Paste it into an AI tool like Gemini or ChatGPT and upload your own photo.", s3: "Generate your new image", s3p: "Your face, your style. Adjust the prompt if you want a different feel.", eb4: "About", h2d: "Built by Yeabtsega.", ab: "This is a free project created to make AI-powered photo creativity easier and more accessible for everyone, from Ethiopia and beyond.", bandH: "Ready to try your first prompt?", bandP: "Pick a style, copy it, and see your photo transformed.", fdesc: "A free visual library of AI photo prompts. Pick a style, copy the prompt, and transform your own photo.", disc: "AI results vary by tool and photo. Please don't use AI-edited photos for passports, IDs, visas or any official document.", ph: "Search 'headshot', 'sunset', 'vintage'…", all: "All", man: "Men", woman: "Women", person: "Everyone", clear: "Clear filters", anyGoal: "Best for: any", newest: "Newest first", def: "Default", az: "A → Z", copy: "Copy prompt", copied: "Copied!", cp: "Copy", short: "Short", full: "Detailed", prompts: "prompts", none: "No prompts found.", reset: "Show all", more: "Show more", favs: "Favorites", noFav: "No favorites yet. Tap ♥ on a prompt.", m1: "Tap Copy. Selected extras are included.", m2: 'Open an AI tool and upload one clear photo of yourself: ', m3: "Paste the prompt, generate, and enjoy.", linkOk: "Link copied!", soon: "Image coming soon", addImg: "Add image:", bestWith: "Best photo to use: " },
+        am: { nExplore: "ያስሱ", nCat: "ምድቦች", nHow: "እንዴት ይሰራል", nAbout: "ስለ እኔ", nBtn: "ፕሮምፕቶችን ያስሱ", badge: "ነፃ የAI ፎቶ ፕሮምፕት ቤተ-መጽሐፍት", h1a: "ፎቶዎችዎን ወደ", h1b: "ልዩ ነገር ይለውጡ።", lead: "ውብ የፎቶ ስታይሎችን ያግኙ፣ ፕሮምፕቱን ኮፒ ያድርጉ፣ የራስዎን ፎቶ በAI ይቀይሩ።", c1: "ጋለሪውን ያስሱ", c2: "እንዴት ይሰራል", t1: "ለማሰስ ነፃ", t2: "መለያ አያስፈልግም", t3: "ለመጠቀም ቀላል", by: "በየአብፅጋ የተሰራ", byS: "ነፃ የAI ፎቶ ፕሮምፕቶች ለሁሉም", eb1: "በስታይል ያስሱ", h2a: "ቀጣዩን ገጽታዎን ያግኙ።", gp: "የተለያዩ ስታይሎችን ያስሱ፤ ለራስዎ ፎቶ የሚሆን ፕሮምፕት ያግኙ።", eb2: "ተመራጭ ፕሮምፕቶች", h2b: "ሁሉም ምድቦች", adv: "ተጨማሪ አማራጮች", real: "እውነታዊ", crea: "ፈጠራዊ", q1: "የሚወዱትን ስታይል ይምረጡ", q2: "ፕሮምፕቱን ኮፒ ያድርጉ", q3: "ፎቶዎን በGemini ወይም በሌላ AI መሣሪያ ላይ ይጫኑና ፕሮምፕቱን ይጠቀሙ", gp2: "ማንኛውንም ምስል ይንኩና ፕሮምፕቱን ኮፒ ያድርጉ።", eb3: "እንደ 1፣ 2፣ 3 ቀላል", h2c: "እንዴት ይሰራል", s1: "የፎቶ ስታይል ይምረጡ", s1p: "ጋለሪውን አሰሱና የወደዱትን ይክፈቱ።", s2: "ፕሮምፕቱን ኮፒ ያድርጉ", s2p: "በGemini ወይም ChatGPT ላይ ይለጥፉና የራስዎን ፎቶ ይጫኑ።", s3: "አዲሱን ምስልዎን ይፍጠሩ", s3p: "ፊትዎ፣ ስታይልዎ። የተለየ ስሜት ከፈለጉ ፕሮምፕቱን ያስተካክሉ።", eb4: "ስለ እኔ", h2d: "በየአብፅጋ የተሰራ።", ab: "ይህ በAI የሚሰራ የፎቶ ፈጠራን ለሁሉም ቀላል እና ተደራሽ ለማድረግ የተሰራ ነፃ ፕሮጀክት ነው።", bandH: "የመጀመሪያውን ፕሮምፕት ለመሞከር ዝግጁ ነዎት?", bandP: "ስታይል ይምረጡ፣ ኮፒ ያድርጉ፣ ፎቶዎ ሲቀየር ይመልከቱ።", fdesc: "የነፃ የAI ፎቶ ፕሮምፕቶች ምስላዊ ቤተ-መጽሐፍት።", disc: "የAI ውጤት እንደ መሣሪያው እና ፎቶው ይለያያል። በAI የተቀየሩ ፎቶዎችን ለፓስፖርት፣ መታወቂያ ወይም ሌላ ይፋዊ ሰነድ አይጠቀሙ።", ph: "ይፈልጉ፦ 'headshot'፣ 'sunset'…", all: "ሁሉም", man: "ለወንዶች", woman: "ለሴቶች", person: "ለሁሉም", clear: "አጽዳ", anyGoal: "ለማንኛውም", newest: "አዲስ መጀመሪያ", def: "ነባሪ", az: "A → Z", copy: "ፕሮምፕቱን ኮፒ አድርግ", copied: "ኮፒ ተደርጓል!", cp: "ኮፒ", short: "አጭር", full: "ዝርዝር", prompts: "ፕሮምፕቶች", none: "ምንም አልተገኘም።", reset: "ሁሉንም አሳይ", more: "ተጨማሪ አሳይ", favs: "ተወዳጆች", noFav: "ገና ተወዳጅ የለም። ♥ ይንኩ።", m1: "ኮፒ ይንኩ። የተመረጡ ተጨማሪዎች ይካተታሉ።", m2: "የAI መሣሪያ ከፍተው አንድ ግልጽ ፎቶ ይጫኑ፦ ", m3: "ፕሮምፕቱን ይለጥፉ፣ ይፍጠሩ።", linkOk: "ሊንክ ተቀድቷል!", soon: "ምስል በቅርብ ጊዜ", addImg: "ምስል ያክሉ፦", bestWith: "ተስማሚ ፎቶ፦ " }
+      };
+
+      const S = { q: "", g: "all", sty: "all", goal: "all", subj: "person", sort: "def", lang: "en", fav: false, n: 12, len: "short", cur: null, extra: new Set() };
+      let favs = new Set(); try { favs = new Set(JSON.parse(localStorage.getItem("ypg-favs") || "[]")) } catch (e) { }
+      const $ = s => document.querySelector(s), T = k => I[S.lang][k] || I.en[k] || k;
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const ttl = p => S.lang === "am" && p.titleAm ? p.titleAm : p.title, use = p => S.lang === "am" && p.useCaseAm ? p.useCaseAm : p.useCase;
+      const gname = k => { const g = GROUPS.find(x => x.k === k); return g ? g[S.lang] : k };
+      const fill = t => t.replace(/\[\[(.+?)\|\|(.+?)\]\]/g, (m, a, b) => S.subj === "man" ? a : S.subj === "woman" ? b : a + " or " + b).replace(/\{\{subject\}\}/g, S.subj);
+      try { S.subj = localStorage.getItem("ypg-subj") || "person" } catch (e) { }
+      const saveFavs = () => { try { localStorage.setItem("ypg-favs", JSON.stringify([...favs])) } catch (e) { } };
+
+      /* image with fallback: tries .jpg/.webp/.png/.jpeg, then shows a clear "add image" tile */
+      const EXT = ["jpg", "webp", "png", "jpeg"];
+      window.imgFail = function (el) {
+        const t = +(el.dataset.t || 0) + 1; el.dataset.t = t; const base = el.dataset.src.replace(/\.\w+$/, "");
+        if (t < EXT.length) { el.src = base + "." + EXT[t]; return }
+        const d = document.createElement("div"); d.className = "fb"; d.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.5"/></svg><div>' + T("soon") + '</div><code>' + esc(el.dataset.src) + '</code>'; el.replaceWith(d)
+      };
+      const img = (p, lazy) => '<img src="' + esc(p.image) + '" data-src="' + esc(p.image) + '" alt="' + esc(p.title) + '" ' + (lazy ? 'loading="lazy" ' : '') + 'decoding="async" onerror="imgFail(this)">';
+      const ratios = ["4/5", "1/1", "3/4", "5/6", "4/5", "3/4", "1/1", "5/6"];
+
+      function list() {
+        const q = S.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        let a = ALL.filter(p => (S.g === "all" || p.group === S.g) && (S.sty === "all" || p.style === S.sty) && (S.goal === "all" || p.goals.includes(S.goal)) && (S.subj === "person" || p.fit === "any" || p.fit === S.subj) && (!S.fav || favs.has(p.id)));
+        if (q.length) a = a.filter(p => { const h = (p.title + " " + (p.titleAm || "") + " " + p.category + " " + gname(p.group) + " " + p.useCase + " " + p.desc + " " + p.who + " " + p.style + " " + p.tags.join(" ") + " " + p.prompt).toLowerCase(); return q.every(w => h.includes(w)) });
+        if (S.sort === "az") a = a.slice().sort((x, y) => x.title.localeCompare(y.title)); if (S.sort === "new") a = a.slice().reverse(); return a
+      }
+
+      function render() {
+        const a = list(), v = a.slice(0, S.n);
+        $("#grid").innerHTML = v.map((p, i) => '<article class="card"><button class="open" data-open="' + p.id + '" aria-label="' + esc(ttl(p)) + '"><span class="in" style="aspect-ratio:' + ratios[i % ratios.length] + '">' + img(p, i > 1) + '<span class="shade"></span></span><span class="meta"><h3>' + esc(ttl(p)) + '</h3><small>' + esc(gname(p.group)) + '</small></span></button><div class="acts"><button class="mini cp" data-copy="' + p.id + '">' + T("cp") + '</button><button class="mini' + (favs.has(p.id) ? ' on' : '') + '" data-fav="' + p.id + '" aria-label="' + T("favs") + '">♥</button></div></article>').join("");
+        $("#clr").hidden = !(S.q || S.g !== "all" || S.sty !== "all" || S.goal !== "all" || S.fav); $("#count").textContent = a.length + " " + T("prompts");
+        const e = $("#empty"); e.hidden = !!a.length; e.innerHTML = S.fav && !favs.size ? T("noFav") : T("none") + ' <button class="pill" data-reset>' + T("reset") + '</button>';
+        const m = $("#more"); m.hidden = a.length <= S.n; m.textContent = T("more") + " (" + (a.length - S.n) + ")";
+        $("#pills").innerHTML = [["all", T("all")]].concat(GROUPS.map(g => [g.k, g[S.lang]])).map(x => '<button class="pill' + (S.g === x[0] ? ' on' : '') + '" data-g="' + x[0] + '">' + esc(x[1]) + '</button>').join("");
+        const n = favs.size, f = $("#favN"); f.hidden = !n; f.textContent = n; $("#favBtn").classList.toggle("on", S.fav)
+      }
+
+      function cats() { $("#cats").innerHTML = GROUPS.map(g => { const ps = ALL.filter(p => p.group === g.k); if (!ps.length) return ""; return '<button class="cat" data-cat="' + g.k + '">' + img(g.cover ? { image: g.cover, title: g.en } : ps[0], true) + '<span>' + esc(g[S.lang]) + '<small>' + ps.length + ' ' + T("prompts") + '</small></span></button>' }).join("") }
+
+      function chrome() {
+        document.documentElement.lang = S.lang === "am" ? "am" : "en"; document.body.classList.toggle("am", S.lang === "am");
+        document.querySelectorAll("[data-i]").forEach(el => el.textContent = T(el.dataset.i)); $("#q").placeholder = T("ph");
+        $("#subj").innerHTML = ["person", "man", "woman"].map(k => '<button data-s="' + k + '" class="' + (S.subj === k ? 'on' : '') + '">' + T(k) + '</button>').join("");
+        $("#sty").innerHTML = [["all", T("all")], ["Realistic", T("real")], ["Creative", T("crea")]].map(x => '<button data-st="' + x[0] + '" class="' + (S.sty === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join(""); $("#goal").innerHTML = '<option value="all">' + T("anyGoal") + '</option>' + Object.keys(GOALS).map(k => '<option value="' + k + '"' + (S.goal === k ? ' selected' : '') + '>' + GOALS[k][S.lang === "am" ? 1 : 0] + '</option>').join("");
+        $("#sort").innerHTML = [["def", T("def")], ["new", T("newest")], ["az", T("az")]].map(x => '<option value="' + x[0] + '"' + (S.sort === x[0] ? ' selected' : '') + '>' + x[1] + '</option>').join("");
+        document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.l === S.lang)); cats(); render(); if (S.cur) openM(S.cur, true)
+      }
+
+      /* ===== modal ===== */
+      function promptText(p) { let t = fill(S.len === "short" && p.short ? p.short : p.prompt); const x = p.variants.filter((v, i) => S.extra.has(i)); return x.length ? t + " " + x.join(" ") : t }
+      function openM(id, keep) {
+        const p = ALL.find(x => x.id === id); if (!p) return; if (!keep) { S.extra = new Set(); S.len = p.short ? "short" : "full" } S.cur = id;
+        $("#mImg").innerHTML = img(p) + '<button class="nv l" data-nav="-1" aria-label="Previous">‹</button><button class="nv r" data-nav="1" aria-label="Next">›</button>'; $("#mCat").textContent = gname(p.group) + (p.category ? " · " + p.category : ""); $("#mTitle").textContent = ttl(p); $("#mBadge").innerHTML = '<span>' + T(p.style === "Creative" ? "crea" : "real") + '</span><span>' + esc(p.who) + '</span>'; $("#mUse").textContent = S.lang === "am" && p.useCaseAm ? p.useCaseAm : (p.desc || "");
+        const L = $("#mLen"); L.hidden = !p.short; L.children[0].textContent = T("short"); L.children[1].textContent = T("full");[...L.children].forEach(b => b.classList.toggle("on", b.dataset.len === S.len));
+        $("#mText").textContent = promptText(p);
+        $("#mVar").innerHTML = p.variants.map((v, i) => '<button class="chip' + (S.extra.has(i) ? ' on' : '') + '" data-v="' + i + '">+ ' + esc(v) + '</button>').join("");
+        $("#m1").textContent = T("m1"); $("#m2").innerHTML = esc(T("m2")) + '<a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>'; $("#m3").textContent = T("m3");
+        const f = $("#mFix"); f.hidden = !p.fix; f.textContent = p.fix; const n = $("#mIn"); n.hidden = !p.input; n.textContent = T("bestWith") + p.input;
+        $("#mTags").innerHTML = p.tags.map(t => '<span>#' + esc(t) + '</span>').join(""); $("#mCopy").textContent = T("copy"); $("#mFav").classList.toggle("on", favs.has(id));
+        $("#modal").classList.add("open"); document.body.classList.add("lock"); if (!keep) { $("#modal").scrollTop = 0; $("#mx").focus(); try { history.replaceState(null, "", "#p=" + id) } catch (e) { } }
+      }
+      function closeM() { $("#modal").classList.remove("open"); document.body.classList.remove("lock"); S.cur = null; try { history.replaceState(null, "", location.pathname + location.search) } catch (e) { } }
+
+      /* ===== copy (clipboard API + fallback) ===== */
+      function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 1800) }
+      async function copy(txt) { try { await navigator.clipboard.writeText(txt); return true } catch (e) { const a = document.createElement("textarea"); a.value = txt; a.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand("copy") } catch (_) { } a.remove(); return ok } }
+      async function doCopy(p, btn) { const ok = await copy(promptText(p)); toast(ok ? T("copied") : "Press and hold the text to copy"); if (ok && btn) { const o = btn.textContent; btn.textContent = T("copied"); setTimeout(() => btn.textContent = o, 1800) } }
+      function toggleFav(id) { favs.has(id) ? favs.delete(id) : favs.add(id); saveFavs(); render(); if (S.cur === id) $("#mFav").classList.toggle("on", favs.has(id)) }
+
+      /* ===== events ===== */
+      document.addEventListener("click", e => {
+        const t = e.target.closest("button,a,[data-open]"); if (!t) return; const d = t.dataset;
+        if (d.nav) { const a = list(), k = a.findIndex(p => p.id === S.cur), n = a[(k + +d.nav + a.length) % a.length]; if (n) { S.extra = new Set(); S.len = n.short ? "short" : "full"; openM(n.id, true) } return }
+        if (d.open) return openM(+d.open);
+        if (d.copy) return doCopy(ALL.find(p => p.id === +d.copy), t);
+        if (d.fav) return toggleFav(+d.fav);
+        if (d.g) { S.g = d.g; S.n = 12; return render() }
+        if (d.cat) { S.g = d.cat; S.n = 12; render(); return $("#gallery").scrollIntoView() }
+        if (d.st) { S.sty = d.st; S.n = 12; return chrome() }
+        if (d.s) { S.subj = d.s; try { localStorage.setItem("ypg-subj", S.subj) } catch (e) { } S.n = 12; return chrome() }
+        if (d.l) { S.lang = d.l; return chrome() }
+        if (d.len) { S.len = d.len; return openM(S.cur, true) }
+        if (d.v !== undefined) { const i = +d.v; S.extra.has(i) ? S.extra.delete(i) : S.extra.add(i); return openM(S.cur, true) }
+        if (d.reset !== undefined) { Object.assign(S, { q: "", g: "all", sty: "all", goal: "all", fav: false }); $("#q").value = ""; return chrome() }
+        if (t.id === "clr") { Object.assign(S, { q: "", g: "all", sty: "all", goal: "all", fav: false }); $("#q").value = ""; return chrome() }
+        if (t.id === "more") { S.n += 12; return render() }
+        if (t.id === "mx") return closeM();
+        if (t.id === "mCopy") return doCopy(ALL.find(p => p.id === S.cur), t);
+        if (t.id === "mFav") return toggleFav(S.cur);
+        if (t.id === "mShare") { return copy(location.origin + location.pathname + "#p=" + S.cur).then(() => toast(T("linkOk"))) }
+        if (t.id === "favBtn") { S.fav = !S.fav; render(); return $("#gallery").scrollIntoView() }
+        if (t.id === "burger") { const o = $("#links").classList.toggle("open"); t.setAttribute("aria-expanded", o) }
+        else if (t.closest("#links")) $("#links").classList.remove("open")
+      });
+      $("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeM() });
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && S.cur) closeM() });
+      let tm; $("#q").addEventListener("input", e => { clearTimeout(tm); tm = setTimeout(() => { S.q = e.target.value; S.n = 12; render() }, 120) });
+      $("#goal").onchange = e => { S.goal = e.target.value; S.n = 12; render() }; $("#sort").onchange = e => { S.sort = e.target.value; render() };
+      $("#yr").textContent = new Date().getFullYear();
+      $("#soc").innerHTML = [["telegram", "Telegram"], ["tiktok", "TikTok"], ["instagram", "Instagram"]].filter(x => CONFIG[x[0]]).map(x => '<a class="btn g" style="min-height:42px" target="_blank" rel="noopener" href="' + esc(CONFIG[x[0]]) + '">' + x[1] + '</a>').join("");
+      chrome();
+      const m = location.hash.match(/^#p=(\d+)/); if (m) openM(+m[1]);
+    })();
+  </script>
+</body>
+
+</html>
